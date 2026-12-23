@@ -1,6 +1,6 @@
 // Optional publication artwork. TYPE_DIR points at the dist/fonts directory of geist 1.10.0.
 const {createCanvas,GlobalFonts,Path2D,loadImage}=require('@napi-rs/canvas');
-const {normal,definitions,arrows,out}=require('../art/art.cjs');
+const {normal,definitions,allFiles,out}=require('../art/art.cjs');
 const fs=require('node:fs'),p=require('node:path');
 const dir=process.env.TYPE_DIR;
 if(!dir) throw Error('Specify TYPE_DIR. See CONTRIBUTING.md.');
@@ -101,13 +101,14 @@ async function gallery(chinese) {
       text(chinese?'倾斜档位':'Tilt presets',x+120,y+156,21,'Medium',ink,-.3,'center');
       continue;
     }
-    if(i===0){
-      const size=122;
-      for(const [j,d] of arrows.entries()){
+    const role=definitions[list[i]];
+    if(role.variant){
+      const size=120, offset=['Arrow','UpArrow'].includes(role.name)?0:8;
+      for(const [j,d] of allFiles.filter(d=>d.index===role.index).entries()){
         const asset=await loadImage(p.join(out,'PNG/256px',d.base+'.png'));
-        c.drawImage(asset,x+78+94*j-size/2,y+78-size/2,size,size);
+        c.drawImage(asset,x+73+99*j-size/2-offset,y+78-size/2+offset,size,size);
       }
-      text(chinese?'正常选择 · 大 / 小':'Normal · L / S',x+120,y+156,21,'Medium',title,-.4,'center');
+      text(chinese?role.label+' · 大 / 小':names[list[i]]+' · L / S',x+120,y+156,21,'Medium',title,-.4,'center');
       continue;
     }
     const d=definitions[list[i]],size=[5,14].includes(list[i])?144:134;

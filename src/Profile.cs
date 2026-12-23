@@ -17,9 +17,10 @@ namespace CodexTilt {
         internal static string Key(int i) {
             return i == Name ? "" : i == Source ? "Scheme Source" : i == Saved ? Scheme : Roles[i];
         }
-        internal static string FileName(int i) {
-            if (i == 0) return Arrows.FileName(ArrowSize.Large);
-            return (i + 1).ToString("00", CultureInfo.InvariantCulture) + "-" + Roles[i] +
+        internal static bool HasArrow(int i) { return CursorManifest.SmallHashes[i] != null; }
+        internal static string FileName(int i, ArrowSize size = ArrowSize.Large) {
+            string variant = HasArrow(i) && size != ArrowSize.Unknown ? "-" + size : "";
+            return (i + 1).ToString("00", CultureInfo.InvariantCulture) + "-" + Roles[i] + variant +
                 (i == 2 || i == 3 ? ".ani" : ".cur");
         }
     }
@@ -72,21 +73,20 @@ namespace CodexTilt {
         static extern bool SetSystemCursor(IntPtr cursor, uint id);
         [DllImport("user32.dll")] static extern int GetSystemMetrics(int id);
 
-        internal static void ActivateArrow(string path) {
-            int n = GetSystemMetrics(13);
-            IntPtr copy = LoadImageW(IntPtr.Zero, path, 2, n, n, 16);
-            if (copy == IntPtr.Zero || !SetSystemCursor(copy, 32512))
-                throw new Win32Exception(Marshal.GetLastWin32Error());
-        }
-
         public void Refresh() {
             if (!SystemParametersInfoW(0x57, 0, IntPtr.Zero, 0))
                 throw new Win32Exception(Marshal.GetLastWin32Error());
-            // Some Windows builds leave Person unchanged after SPI_SETCURSORS.
+            RefreshPerson();
+        }
+        // Some Windows builds leave Person unchanged after SPI_SETCURSORS
+        // or reload the system default at sign-in. Never replace a custom icon
+        // when repairing a previously saved Codex Shadow selection.
+        internal void RefreshPerson(ArrowSize expected = ArrowSize.Unknown) {
             string person = Read(16).Value;
             if (string.IsNullOrWhiteSpace(person)) return;
             string path = Environment.ExpandEnvironmentVariables(person);
             if (!File.Exists(path)) return;
+            if (expected != ArrowSize.Unknown && Arrows.Identify(path,16) != expected) return;
             int n = GetSystemMetrics(13);
             IntPtr copy = LoadImageW(IntPtr.Zero, path, 2, n, n, 16);
             if (copy == IntPtr.Zero || !SetSystemCursor(copy, 32672))

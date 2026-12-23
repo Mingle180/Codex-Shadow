@@ -32,7 +32,7 @@
 <main>
 <section class="hero wrap">
 <div class="intro">
-<a class="release" href="https://github.com/Mingle180/Codex-Shadow/releases/latest"><i></i>v1.2.0<span> / </span>WINDOWS 10 + 11&nbsp; · &nbsp;x64</a>
+<a class="release" href="https://github.com/Mingle180/Codex-Shadow/releases/latest"><i></i>v1.3.0<span> / </span>WINDOWS 10 + 11&nbsp; · &nbsp;x64</a>
 <h1>Codex<br>Shadow</h1>
 <p>Codex Shadow 为 Windows 提供 17 种黑白光标。启用 CodexTilt 后，箭头会根据鼠标的水平移动方向和速度调整倾角。按住鼠标主键时，箭头保持左倾 6°，松开后平滑回正。</p>
 <div class="downloads"><a class="primary" href="https://github.com/Mingle180/Codex-Shadow/releases/latest/download/Codex-Shadow-Windows-x64.zip"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path stroke="none" fill="currentColor" d="M2 2h9v9H2zM13 2h9v9h-9zM2 13h9v9H2zM13 13h9v9h-9z"/></svg>下载 Windows 版<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
@@ -40,8 +40,7 @@
 <div class="signature">本版本的 Windows 程序尚未进行数字签名。 <a href="https://github.com/Mingle180/Codex-Shadow/releases/latest/download/SHA256SUMS.txt">SHA-256 校验值</a></div>
 </div>
 <div class="stage" id="demo" aria-label="倾斜效果预览">
-  <div class="stage-top">
-    <div class="switch sizes" role="group" aria-label="正常选择箭头大小">
+  <div class="stage-top"><div class="switch sizes" role="group" aria-label="箭头大小">
       <button data-size="large" aria-pressed="true">大号</button><button data-size="small" aria-pressed="false">小号</button>
     </div><span class="readout" aria-hidden="true">0°</span></div>
   <div class="pad" data-role="Arrow" tabindex="0" role="button" aria-label="移动或按住体验倾斜，也可以使用左右方向键或按住回车键。">
@@ -62,12 +61,14 @@
 </section>
 <section class="wrap gallery" id="gallery">
   <div class="heading"><div><h2>光标图鉴</h2>
-    <p>悬停试用，点击即可保存透明 PNG 图标。</p></div>
-    <div role="group" aria-label="预览背景" class="switch mode">
+    <p>切换大小可同时预览 6 种箭头。悬停试用，点击保存透明 PNG。</p></div>
+    <div class="gallery-tools"><div class="switch sizes" role="group" aria-label="箭头大小">
+      <button data-size="large" aria-pressed="true">大号</button><button data-size="small" aria-pressed="false">小号</button>
+    </div><div role="group" aria-label="预览背景" class="switch mode">
       <button aria-pressed="true" data-mode="light"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>浅色</button><button aria-pressed="false" data-mode="dark"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M20.8 13.6a9 9 0 0 1-10.4-10.4 9 9 0 1 0 10.4 10.4Z"/></svg>深色</button>
-    </div>
+    </div></div>
   </div>
-  <div class="grid"><a class="item" data-role="Arrow" data-large="正常选择 · 大号 · 下载 PNG" data-small="正常选择 · 小号 · 下载 PNG" href="../art/Arrow.png" download="Codex-Shadow-Arrow-Large.png" aria-label="正常选择 · 大号 · 下载 PNG">
+  <div class="grid"><a class="item" data-role="Arrow" data-arrow="Arrow" data-large="正常选择 · 大号 · 下载 PNG" data-small="正常选择 · 小号 · 下载 PNG" href="../art/Arrow.png" download="Codex-Shadow-Arrow-Large.png" aria-label="正常选择 · 大号 · 下载 PNG">
        <span class="preview"><img src="../art/Arrow.png" alt="" width="132" height="132"></span>
        <span>正常选择<span class="variant" data-large="大号" data-small="小号"> · 大号</span></span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
 <a class="item" data-role="Hand" href="../art/Hand.png" download="Codex-Shadow-Hand.png" aria-label="链接选择 · 下载 PNG">
@@ -82,27 +83,27 @@
 <a class="item" data-role="NWPen" href="../art/NWPen.png" download="Codex-Shadow-NWPen.png" aria-label="手写 · 下载 PNG">
        <span class="preview"><img src="../art/NWPen.png" alt="" width="132" height="132"></span>
        <span>手写</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
-<a class="item" data-role="Help" href="../art/Help.png" download="Codex-Shadow-Help.png" aria-label="帮助选择 · 下载 PNG">
+<a class="item" data-role="Help" data-arrow="Help" data-large="帮助选择 · 大号 · 下载 PNG" data-small="帮助选择 · 小号 · 下载 PNG" href="../art/Help.png" download="Codex-Shadow-Help-Large.png" aria-label="帮助选择 · 大号 · 下载 PNG">
        <span class="preview"><img src="../art/Help.png" alt="" width="132" height="132"></span>
-       <span>帮助选择</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
-<a class="item" data-role="AppStarting" href="../art/AppStarting.png" download="Codex-Shadow-AppStarting.png" aria-label="后台运行 · 下载 PNG">
+       <span>帮助选择<span class="variant" data-large="大号" data-small="小号"> · 大号</span></span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
+<a class="item" data-role="AppStarting" data-arrow="AppStarting" data-large="后台运行 · 大号 · 下载 PNG" data-small="后台运行 · 小号 · 下载 PNG" href="../art/AppStarting.png" download="Codex-Shadow-AppStarting-Large.png" aria-label="后台运行 · 大号 · 下载 PNG">
        <span class="preview animated"><img src="../art/AppStarting.png" alt="" width="132" height="132"></span>
-       <span>后台运行</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
+       <span>后台运行<span class="variant" data-large="大号" data-small="小号"> · 大号</span></span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
 <a class="item" data-role="Wait" href="../art/Wait.png" download="Codex-Shadow-Wait.png" aria-label="忙碌 · 下载 PNG">
        <span class="preview animated"><img src="../art/Wait.png" alt="" width="132" height="132"></span>
        <span>忙碌</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
 <a class="item" data-role="No" href="../art/No.png" download="Codex-Shadow-No.png" aria-label="不可用 · 下载 PNG">
        <span class="preview"><img src="../art/No.png" alt="" width="132" height="132"></span>
        <span>不可用</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
-<a class="item" data-role="UpArrow" href="../art/UpArrow.png" download="Codex-Shadow-UpArrow.png" aria-label="候选选择 · 下载 PNG">
+<a class="item" data-role="UpArrow" data-arrow="UpArrow" data-large="候选选择 · 大号 · 下载 PNG" data-small="候选选择 · 小号 · 下载 PNG" href="../art/UpArrow.png" download="Codex-Shadow-UpArrow-Large.png" aria-label="候选选择 · 大号 · 下载 PNG">
        <span class="preview"><img src="../art/UpArrow.png" alt="" width="132" height="132"></span>
-       <span>候选选择</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
-<a class="item" data-role="Pin" href="../art/Pin.png" download="Codex-Shadow-Pin.png" aria-label="位置选择 · 下载 PNG">
+       <span>候选选择<span class="variant" data-large="大号" data-small="小号"> · 大号</span></span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
+<a class="item" data-role="Pin" data-arrow="Pin" data-large="位置选择 · 大号 · 下载 PNG" data-small="位置选择 · 小号 · 下载 PNG" href="../art/Pin.png" download="Codex-Shadow-Pin-Large.png" aria-label="位置选择 · 大号 · 下载 PNG">
        <span class="preview"><img src="../art/Pin.png" alt="" width="132" height="132"></span>
-       <span>位置选择</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
-<a class="item" data-role="Person" href="../art/Person.png" download="Codex-Shadow-Person.png" aria-label="人员选择 · 下载 PNG">
+       <span>位置选择<span class="variant" data-large="大号" data-small="小号"> · 大号</span></span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
+<a class="item" data-role="Person" data-arrow="Person" data-large="人员选择 · 大号 · 下载 PNG" data-small="人员选择 · 小号 · 下载 PNG" href="../art/Person.png" download="Codex-Shadow-Person-Large.png" aria-label="人员选择 · 大号 · 下载 PNG">
        <span class="preview"><img src="../art/Person.png" alt="" width="132" height="132"></span>
-       <span>人员选择</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
+       <span>人员选择<span class="variant" data-large="大号" data-small="小号"> · 大号</span></span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
 <a class="item" data-role="SizeWE" href="../art/SizeWE.png" download="Codex-Shadow-SizeWE.png" aria-label="水平调整 · 下载 PNG">
        <span class="preview"><img src="../art/SizeWE.png" alt="" width="132" height="132"></span>
        <span>水平调整</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
@@ -125,11 +126,12 @@
   <div><h2>安装指南</h2>
   <p>适用于 Windows 10 和 11 的 x64 版本，无需管理员权限。</p>
   <a class="primary" href="https://github.com/Mingle180/Codex-Shadow/releases/latest/download/Codex-Shadow-Windows-x64.zip"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path stroke="none" fill="currentColor" d="M2 2h9v9H2zM13 2h9v9h-9zM2 13h9v9H2zM13 13h9v9h-9z"/></svg>下载 Windows 版<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
+  <a class="details" href="https://github.com/Mingle180/Codex-Shadow/releases/latest/download/Codex-Shadow-Cursors.zip">纯光标包 · 不含可执行程序 <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
   <a class="details" href="https://github.com/Mingle180/Codex-Shadow/releases/latest">版本说明和校验值 <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
-  <ol><li><span>01</span><div><h3>解压完整压缩包</h3><p>将 <code>Setup.exe</code>、<code>CodexTilt.exe</code> 和 <code>cursors</code> 文件夹放在同一目录中。</p></div></li><li><span>02</span><div><h3>选择正常箭头的大小</h3><p>运行 <code>Setup.exe</code>，选择<b>大号</b>（默认）或<b>小号</b>，再点击<b>应用光标</b>。安装器会先备份原方案，再应用整套光标。</p></div></li><li><span>03</span><div><h3>按需启用倾斜效果</h3><p>打开 <code>CodexTilt.exe</code>。单击托盘图标可暂停或恢复倾斜。右击图标，选择<b>正常选择箭头大小</b>，即可随时切换尺寸。</p></div></li></ol>
+  <ol><li><span>01</span><div><h3>解压完整压缩包</h3><p>将 <code>Setup.exe</code>、<code>CodexTilt.exe</code> 和 <code>cursors</code> 文件夹放在同一目录中。</p></div></li><li><span>02</span><div><h3>选择箭头大小</h3><p>运行 <code>Setup.exe</code>，选择<b>大号</b>（默认）或<b>小号</b>，再点击<b>应用光标</b>。安装器会先备份原方案，再应用整套光标。</p></div></li><li><span>03</span><div><h3>按需启用倾斜效果</h3><p>打开 <code>CodexTilt.exe</code>。单击托盘图标可暂停或恢复倾斜。右击图标，选择<b>箭头大小</b>，即可随时切换尺寸。</p></div></li></ol>
 </section>
 <section class="wrap questions"><h2>常见问题</h2>
-  <div><details><summary>切换大小会影响其他光标吗？<span aria-hidden="true"></span></summary><p>只有「正常选择」箭头会改变。小号沿用原版尺寸，默认的大号宽、高各增加 25%。退出 CodexTilt 或重启电脑后，Windows 会保留所选尺寸。网页上的大小选项仅影响预览和下载的箭头 PNG。</p></details><details><summary>Windows 程序是否已进行数字签名？<span aria-hidden="true"></span></summary><p>本版本中的 <code>Setup.exe</code> 和 <code>CodexTilt.exe</code> 均未进行数字签名。请从 <a href="https://github.com/Mingle180/Codex-Shadow/releases/latest">GitHub Releases</a> 下载压缩包，并将其 SHA-256 校验值与 <a href="https://github.com/Mingle180/Codex-Shadow/releases/latest/download/SHA256SUMS.txt">SHA256SUMS.txt</a> 中的对应条目进行比对。校验值可用于核验文件完整性，无法验证发布者身份。</p></details><details><summary>能只用光标吗？<span aria-hidden="true"></span></summary><p>可以。<a href="https://github.com/Mingle180/Codex-Shadow/releases/latest/download/Codex-Shadow-Cursors.zip">下载纯光标包</a>后解压到固定目录。按 <kbd>Win</kbd> + <kbd>R</kbd>，输入 <code>main.cpl</code>，打开<b>指针</b>选项卡。选中角色，点击<b>浏览</b>，选择对应编号的文件。「正常选择」可选用 <code>01-Arrow-Large.cur</code> 或 <code>01-Arrow-Small.cur</code>。</p></details><details><summary>有时为什么看不到倾斜？<span aria-hidden="true"></span></summary><p>倾斜只跟随 Windows 正常箭头的水平移动。文本光标、链接圆环和应用自绘的指针都不会倾斜。可以在桌面空白处快速左右移动试试。</p></details><details><summary>倾斜会改变点击位置吗？<span aria-hidden="true"></span></summary><p>箭头绕尖端旋转，鼠标位置始终由 Windows 控制。所有计算都在本机完成，CodexTilt 不保存移动轨迹。</p></details><details><summary>怎么恢复原来的光标？<span aria-hidden="true"></span></summary><p>从托盘退出 CodexTilt。重新打开 <code>Setup.exe</code>，点击<b>恢复原方案</b>并确认。如果曾手动设置，请在鼠标属性里选择原来的方案。</p></details></div>
+  <div><details><summary>切换大小会影响其他光标吗？<span aria-hidden="true"></span></summary><p>正常选择、帮助选择、后台运行、候选选择、位置选择和人员选择中的箭头会同步切换。小号沿用原始尺寸，默认大号的宽度和高度均增加 25%。Windows 会保留你在安装器或托盘中选择的尺寸。网页按钮仅影响预览和 PNG 下载。</p></details><details><summary>Windows 程序是否已进行数字签名？<span aria-hidden="true"></span></summary><p>本版本中的 <code>Setup.exe</code> 和 <code>CodexTilt.exe</code> 均未进行数字签名。请从 <a href="https://github.com/Mingle180/Codex-Shadow/releases/latest">GitHub Releases</a> 下载压缩包，并将其 SHA-256 校验值与 <a href="https://github.com/Mingle180/Codex-Shadow/releases/latest/download/SHA256SUMS.txt">SHA256SUMS.txt</a> 中的对应条目进行比对。校验值可用于核验文件完整性，无法验证发布者身份。</p></details><details><summary>能只用光标吗？<span aria-hidden="true"></span></summary><p>可以。<a href="https://github.com/Mingle180/Codex-Shadow/releases/latest/download/Codex-Shadow-Cursors.zip">下载纯光标包</a>后解压到固定目录。按 <kbd>Win</kbd> + <kbd>R</kbd>，输入 <code>main.cpl</code>，打开<b>指针</b>选项卡。选中角色，点击<b>浏览</b>，从 <code>cursors/Large</code> 或 <code>cursors/Small</code> 选择同一套内的对应编号文件。每套都有 17 种指针。点击<b>另存为</b>保存方案，再点击<b>应用</b>。两种转圈动画无需运行程序。</p></details><details><summary>有时为什么看不到倾斜？<span aria-hidden="true"></span></summary><p>倾斜只跟随 Windows 正常箭头的水平移动。文本光标、链接圆环和应用自绘的指针都不会倾斜。可以在桌面空白处快速左右移动试试。</p></details><details><summary>倾斜会改变点击位置吗？<span aria-hidden="true"></span></summary><p>箭头绕尖端旋转，鼠标位置始终由 Windows 控制。所有计算都在本机完成，CodexTilt 不保存移动轨迹。</p></details><details><summary>怎么恢复原来的光标？<span aria-hidden="true"></span></summary><p>从托盘退出 CodexTilt。重新打开 <code>Setup.exe</code>，点击<b>恢复原方案</b>并确认。如果曾手动设置，请在鼠标属性里选择原来的方案。</p></details></div>
 </section>
 </main>
 <footer><div class="wrap">

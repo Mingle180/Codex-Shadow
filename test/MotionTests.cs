@@ -164,7 +164,7 @@ namespace CodexTilt {
         TestClick();
         if(!live){
            foreach(var style in new[]{ArrowSize.Large,ArrowSize.Small}){
-             string path=System.IO.Path.GetFullPath(System.IO.Path.Combine("cursors",Arrows.FileName(style)));
+             string path=System.IO.Path.GetFullPath(System.IO.Path.Combine("cursors",Slots.FileName(0,style)));
              Assert(Arrows.Identify(path)==style,"Static arrow mismatch: "+style);
              Console.WriteLine("Checking "+style);
              foreach(int n in new int[]{32,40,48,56,64,72,80,96,112,128})using(var b=new Frames(n,style))Verify(b,path);

@@ -7,7 +7,7 @@ using System.Reflection;
 [assembly: AssemblyTitle("CodexTilt")]
 [assembly: AssemblyDescription("An optional spring tilt for the Codex Shadow arrow")]
 [assembly: AssemblyProduct("Codex Shadow")]
-[assembly: AssemblyVersion("1.2.0.0")]
+[assembly: AssemblyVersion("1.3.0.0")]
 
 namespace CodexTilt {
     internal sealed class Tray : NativeWindow, IDisposable {
@@ -36,7 +36,8 @@ namespace CodexTilt {
             switchItem=new ToolStripMenuItem();
             switchItem.Click+=delegate{Pause(!engine.Paused);};
             menu.Items.Add(switchItem);
-            var sizes=new ToolStripMenuItem(Language.Pick("Normal arrow size","正常选择箭头大小"));
+            var sizes=new ToolStripMenuItem(Language.Pick("Arrow size","箭头大小"));
+            sizes.ToolTipText=Language.Pick("Applies to all six arrow cursors","同步调整 6 种含箭头的光标");
             large=new ToolStripMenuItem(Language.Pick("Large","大号"));
             small=new ToolStripMenuItem(Language.Pick("Small","小号"));
             large.Click+=delegate{engine.SelectSize(ArrowSize.Large);};
@@ -100,6 +101,7 @@ namespace CodexTilt {
                     else if(code==14)result=(int)engine.Selected;
                     else if(code==15)engine.SelectSize(ArrowSize.Large);
                     else if(code==16)engine.SelectSize(ArrowSize.Small);
+                    else if(code==17)result=engine.SizeResult;
                     msg.Result=new IntPtr(result);return;
                 }
                 if(msg.Msg==Report){
@@ -147,7 +149,8 @@ namespace CodexTilt {
                     int desired=code==15 ? (int)ArrowSize.Large : (int)ArrowSize.Small;
                     for(int i=0;i<50;i++){
                         Thread.Sleep(30);
-                        if(SendMessageTimeoutW(other,Tray.Cmd,new IntPtr(14),IntPtr.Zero,2,500,out reply)==IntPtr.Zero)return 5;
+                        if(SendMessageTimeoutW(other,Tray.Cmd,new IntPtr(17),IntPtr.Zero,2,500,out reply)==IntPtr.Zero)return 5;
+                        if(reply.ToInt32()<0)return 6;
                         if(reply.ToInt32()==desired)return 0;
                     }
                     return 6;

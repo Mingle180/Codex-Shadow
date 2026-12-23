@@ -3,8 +3,8 @@
   const $ = selector => document.querySelector(selector);
   const preview = $('.pad'), arrow = $('.cursor'), needle = $('#needle');
   const play = $('.play'), readout = $('.readout');
-  const card = $('.item[data-role="Arrow"]'), label = card.querySelector('.variant');
-  const artRoot = new URL('.',card.href);
+  const sizedCards = document.querySelectorAll('.item[data-arrow]');
+  const artRoot = new URL('.',$('.item[data-role="Arrow"]').href);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let limit=20, playing=false, epoch=0, last=0, queued=0, sampleX=null;
   let angle=0, angularSpeed=0, velocity=0, dx=0, inView=true;
@@ -107,16 +107,19 @@
   for(const button of document.querySelectorAll('[data-size]')){
     button.addEventListener('click',()=>{
       const size=button.dataset.size, small=size==='small';
-      const role=small?'Arrow-Small':'Arrow';
-      document.querySelectorAll('[data-size]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+      document.querySelectorAll('[data-size]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.size===size)));
       // The same shape occupies 80% of the large arrow's width in Small.
       arrow.classList.toggle('compact',small);
-      preview.dataset.role=card.dataset.role=role;
-      card.href=new URL(role+'.png',artRoot).href;
-      card.querySelector('img').src=card.href;
-      card.download='Codex-Shadow-Arrow-'+(small?'Small':'Large')+'.png';
-      card.setAttribute('aria-label',card.dataset[size]);
-      label.textContent=' · '+label.dataset[size];
+      preview.dataset.role=small?'Arrow-Small':'Arrow';
+      for(const card of sizedCards){
+        const name=card.dataset.arrow, label=card.querySelector('.variant');
+        card.dataset.role=name+(small?'-Small':'');
+        card.href=new URL(card.dataset.role+'.png',artRoot).href;
+        card.querySelector('img').src=card.href;
+        card.download='Codex-Shadow-'+name+'-'+(small?'Small':'Large')+'.png';
+        card.setAttribute('aria-label',card.dataset[size]);
+        label.textContent=' · '+label.dataset[size];
+      }
     });
   }
   for(const button of document.querySelectorAll('[data-angle]')){

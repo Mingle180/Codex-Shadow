@@ -1,33 +1,47 @@
 Codex Shadow  /  Cursors only
 English · 简体中文
 
-1. Extract the ZIP to a permanent location.
-2. Press Win + R, type main.cpl and open the Pointers tab.
-3. Save your current scheme, then click a role and choose Browse.
-4. Select the matching file from cursors. The numbers follow Windows order.
-   For Normal Select, pick one of the two files numbered 01.
-   01-Arrow-Large.cur is the default. Its width and height are 25% larger
-   than 01-Arrow-Small.cur, the original 1.1 arrow.
-   Use Save As to name the new scheme, then choose Apply.
+This ZIP contains no executable files. Each folder has 17 Windows cursors,
+including two native animations. Preview PNG files are stored separately.
 
-The hand role is a single ring. Point at the target with its clear center.
-The PNG folders contain previews. Use the .cur and .ani files in Windows.
-To undo, switch back to your original scheme before removing the files.
-This package contains no executables. Get the full Windows ZIP for tilt.
+1. Extract the ZIP to a permanent folder.
+2. Press Win + R, enter main.cpl and open the Pointers tab. Save your
+   current scheme before changing it.
+3. Select a role and choose Browse. Use the matching numbered file from
+   cursors/Large (default) or cursors/Small (original arrow size).
+4. Repeat for the remaining roles, then choose Save As and Apply.
+5. To save a second scheme, switch just the six files below to the other
+   folder and use Save As again. You can switch between the saved schemes
+   in Mouse Properties without running an app.
 
-1. 把压缩包解压到固定目录。
-2. 按 Win + R，输入 main.cpl，打开「指针」选项卡。
-3. 保存当前方案，再选中要更换的角色，点击「浏览」。
-4. 在 cursors 文件夹中按 Windows 列表顺序选择对应编号的光标。
-   「正常选择」有两个编号为 01 的文件，任选其一即可。
-   01-Arrow-Large.cur 为默认大号，宽度和高度均比小号增加 25%。
-   01-Arrow-Small.cur 为小号，沿用 1.1 版的原始尺寸。
-   点击「另存为」保存新方案，然后应用。
+01  Normal Select          02  Help Select        03  Working in Background
+14  Alternate Select       16  Location Select    17  Person Select
 
-Hand 是链接选择的单圆环，透明圆心就是点击位置。
-PNG 文件夹用于预览。Windows 使用的文件是 .cur 和 .ani。
-移除文件前，请先切回原来的指针方案。
-此压缩包不含可执行程序。需要弹性倾斜时请下载 Windows 完整版。
+Large increases the width and height of the arrow by 25%. The link cursor
+is a single ring. Its center marks the click point. To restore your previous
+pointers, choose your original scheme before removing the extracted files.
+
+The tray menu, motion tilt and press feedback require the optional CodexTilt
+utility in the full Windows package.
+
+纯光标包不含可执行程序。两个文件夹各有 17 种 Windows 指针，均包含
+「后台运行」和「忙碌」两种动态光标。PNG 文件仅供预览。
+
+1. 将压缩包解压至固定目录。
+2. 按 Win + R，输入 main.cpl，打开「指针」选项卡，先保存现有方案。
+3. 选中一个指针角色，点击「浏览」，选择对应编号的文件。
+   cursors/Large 是默认大号，cursors/Small 是原版小号。请选择同一套文件。
+4. 依次设置其余角色，点击「另存为」保存方案，再点击「应用」。
+5. 如需另一档尺寸，只要将以下 6 项改为另一目录中的对应文件，再另存为新方案。
+   之后可以在 Windows「鼠标属性」的方案列表中直接切换。
+
+01  正常选择       02  帮助选择      03  后台运行
+14  候选选择       16  位置选择      17  人员选择
+
+大号箭头的宽度和高度均比小号增加 25%。链接选择为单圆环，透明圆心就是点击位置。
+删除光标文件前，请先切回原指针方案。
+
+如需托盘菜单、移动倾斜和按住左倾，请使用 Windows 完整版中的 CodexTilt。
 
 Preview / 在线体验   https://mingle180.github.io/Codex-Shadow/
 Source / 源码        https://github.com/Mingle180/Codex-Shadow

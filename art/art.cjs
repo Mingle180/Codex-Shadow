@@ -22,13 +22,22 @@ const definitions=[
 ].map(([name,label,x,y],i)=>({name,label,x,y,index:i+1,base:String(i+1).padStart(2,'0')+'-'+name,animated:(i===2||i===3),openCenter:name==='Hand'}));
 const poses=[128,112,96,80,72,64,56,48,40,32];
 const tipAt={128:[36,35],112:[31,31],96:[27,26],80:[22,22],72:[20,20],64:[18,17],56:[16,15],48:[13,13],40:[11,11],32:[9,9]};
-// Keep the original 1.1 arrow and pixel alignment intact. Only the normal
-// pointer has two optical sizes. Other roles still use the original glyph.
-const smallArrow={...definitions[0],base:'01-Arrow-Small',variant:'Small',scale:1};
-const largeScale=1.25, tip=16+(smallArrow.x-16)*largeScale;
-definitions[0]={...definitions[0],base:'01-Arrow-Large',variant:'Large',scale:largeScale,x:tip,y:tip};
-const arrows=[definitions[0],smallArrow];
-const allFiles=[...definitions,smallArrow];
+// Every use of the normal outline shares one optical scale. Badges keep their
+// own stroke weights and move slightly outward on the larger arrow.
+const badges={Help:[.55,-2.7],AppStarting:[.55,-2.55],Pin:[.6,-.65],Person:[.65,-1.25]};
+const largeScale=1.25;
+const smallVariants=[];
+for(const d of definitions){
+ if(d.name!=='Arrow' && d.name!=='UpArrow' && !badges[d.name])continue;
+ smallVariants.push({...d,base:d.base+'-Small',variant:'Small',scale:1});
+ d.base+='-Large';d.variant='Large';d.scale=largeScale;
+ const cy=d.name==='UpArrow'?16.85:16;
+ d.x=16+(d.x-16)*largeScale;
+ d.y=cy+(d.y-cy)*largeScale;
+}
+const arrows=[definitions[0],smallVariants[0]];
+const allFiles=[...definitions,...smallVariants];
+const assetName=d=>d.name+(d.variant==='Small'?'-Small':'');
 // A single ring keeps the link target visible at the smallest Windows size.
 function drawB2(ctx){
  const scale=.915, weight=1.328125*scale+.17, width=2*weight;
@@ -45,10 +54,6 @@ function clearCenter(ctx){
  ctx.fillStyle='#000';ctx.fill();ctx.restore();
 }
 function hotspot(def,n){
- if(def.variant==='Large'){
-   const apex=Math.round(def.x*n/32);
-   return [apex,apex];
- }
  return (def.x===8.85 && tipAt[n])||[Math.round(def.x*n/32),Math.round(def.y*n/32)];
 }
 // Shared 32-DIP arrow outline, supersampled for fractional display scales.
@@ -143,15 +148,6 @@ function paint(ctx,key,p){
   break;
  case 'No':strokes(ctx,[circle(16,16,7.05),'M11 11L21 21'],2.68,1.18);break;
  case 'SizeNS':case 'SizeWE':case 'SizeNWSE':case 'SizeNESW':case 'SizeAll':resize(ctx,key);break;
- case 'UpArrow':
-  // Keep the apex at the previous hit point. Rotate the arrow, not its drop shadow.
-  ctx.save();
-  ctx.translate(16,16.85);
-  ctx.rotate(Math.PI/4);
-  ctx.translate(-16,-16);
-  ink(ctx,normal,1.34);
-  ctx.restore();
-  break;
  case 'Hand':drawB2(ctx);break;
  case 'Pin':
   ink(ctx,'M22.32 16.84 C20.61 15.09 17.75 11.65 17.75 9.25 A4.69 4.69 0 1 1 27.13 9.25 C27.13 11.65 24.27 15.09 22.56 16.84 Q22.44 16.97 22.32 16.84Z',1.1);
@@ -170,25 +166,32 @@ function paint(ctx,key,p){
 }
 function paintArrow(ctx,def,angle=0) {
  ctx.save();
- ctx.translate(def.x,def.y);
- ctx.rotate(angle*Math.PI/180);
- ctx.translate(-def.x,-def.y);
- if(def.scale!==1){
-   ctx.translate(16,16);ctx.scale(def.scale,def.scale);ctx.translate(-16,-16);
+ if(def.name==='UpArrow'){
+   ctx.translate(16,16.85);
+   ctx.rotate(Math.PI/4);
+   ctx.scale(def.scale,def.scale);
+   ctx.translate(-16,-16);
+ }else{
+   if(angle){
+     ctx.translate(def.x,def.y);
+     ctx.rotate(angle*Math.PI/180);
+     ctx.translate(-def.x,-def.y);
+   }
+   if(def.scale!==1){
+     ctx.translate(16,16);ctx.scale(def.scale,def.scale);ctx.translate(-16,-16);
+   }
  }
  ink(ctx,normal,1.34);
  ctx.restore();
 }
 function sprite(def,phase=0) {
  const [dst,d]=surface(),[glyph,c]=surface();
- if(def.name==='Arrow')paintArrow(c,def);
- else if(def.x===8.85){
-   ink(c,normal,1.34);
-   if(def.name==='AppStarting'){
-    c.save();c.globalCompositeOperation='destination-out';
-    shape(c,circle(22.48,10.1,5.95),black);
-    c.restore();
-   }
+ if(def.variant)paintArrow(c,def);
+ if(def.variant==='Large' && badges[def.name])c.translate(...badges[def.name]);
+ if(def.name==='AppStarting'){
+   c.save();c.globalCompositeOperation='destination-out';
+   shape(c,circle(22.48,10.1,5.95),black);
+   c.restore();
  }
  paint(c,def.name,phase);
  d.save();
@@ -199,4 +202,4 @@ function sprite(def,phase=0) {
  if(def.name==='Hand')clearCenter(d);
  return dst.toBuffer('image/png');
 }
-module.exports={out,definitions,poses,arrows,allFiles,hotspot,paintArrow,sprite,normal,surface,ink,line,shape,strokes,circle,black,white,S};
+module.exports={out,definitions,poses,arrows,allFiles,smallVariants,assetName,hotspot,paintArrow,paint,sprite,normal,surface,ink,line,shape,strokes,circle,black,white,S};

@@ -6,9 +6,11 @@ English · 简体中文
 3. For motion, open CodexTilt.exe. Try moving horizontally on the desktop.
    Hold the primary button for a 6° left tilt. Release to return.
 
-Right-click the tray icon and select Normal arrow size to switch sizes.
-Large is 25% wider and taller than Small, the original 1.1 arrow. Windows
-keeps your choice after restart. The other 16 cursors stay the same.
+Right-click the tray icon and select Arrow size to switch sizes.
+Normal Select, Help Select, Working in Background, Alternate Select,
+Location Select and Person Select change together. Large is 25% wider
+and taller than Small. Windows keeps your choice after restart.
+The other 11 cursors stay the same.
 Click the icon to pause. Right-click to choose a tilt limit (12°, 20° or
 26°), disable the press effect or quit. Only the normal arrow tilts.
 The tray utility does not start automatically at sign-in.
@@ -29,9 +31,10 @@ against the SHA256SUMS.txt file published with the same release.
 3. 需要动态倾斜时打开 CodexTilt.exe，在桌面空白处左右移动鼠标。
    按住主键时左倾 6°，松开后回正。
 
-右击托盘图标，选择「正常选择箭头大小」即可切换尺寸。
-小号沿用 1.1 版的原始尺寸，大号的宽度和高度均比小号增加 25%。
-重启电脑后 Windows 会保留所选尺寸，其余 16 种光标保持不变。
+右击托盘图标，选择「箭头大小」即可切换尺寸。
+正常选择、帮助选择、后台运行、候选选择、位置选择和人员选择同步切换。
+小号沿用原版尺寸，大号箭头的宽度和高度均比小号增加 25%。
+重启电脑后 Windows 会保留所选尺寸，其余 11 种光标保持不变。
 单击托盘图标可暂停倾斜。右击可选择 12°、20° 或 26°，单独关闭「按住时左倾」
 或退出。只有正常箭头会倾斜。程序默认不会在登录时自动启动。
 

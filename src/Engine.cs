@@ -8,6 +8,7 @@ namespace CodexTilt {
         readonly Action signal;
         string path;
         int requested;
+        public volatile int SizeResult;
         public volatile ArrowSize Selected;
         public volatile string SelectionError;
         public volatile bool Paused, Review;
@@ -27,6 +28,7 @@ namespace CodexTilt {
         }
         public void Start(){worker.Start();}
         public void SelectSize(ArrowSize size){
+            SizeResult=0;
             Interlocked.Exchange(ref requested,(int)size);
         }
         public void Dispose(){
@@ -38,6 +40,10 @@ namespace CodexTilt {
         }
         void Run(){
             try{
+                // An upgraded 1.2 scheme may already have a Large primary arrow.
+                // Synchronize once, outside the animation loop.
+                try { Arrows.Select(Selected,true); }
+                catch(Exception ex){SelectionError=ex.Message;signal();}
                 while(!stopping){
                     int size=Native.GetSystemMetrics(13);
                     path=Native.ConfiguredArrow();
@@ -45,6 +51,7 @@ namespace CodexTilt {
                     if(choice==ArrowSize.Unknown)break;
                     using(var bank=new Frames(size,choice)){
                         Selected=choice;
+                        if(Interlocked.CompareExchange(ref requested,0,0)==0)SizeResult=(int)choice;
                         if(!Track(bank))break;
                     }
                 }
@@ -70,12 +77,15 @@ namespace CodexTilt {
                         // This is the only thread that changes the cursor. Process
                         // a menu request between frames, including while paused.
                         ArrowSize request=(ArrowSize)Interlocked.Exchange(ref requested,0);
-                        if(request!=ArrowSize.Unknown && (request!=Selected || !SameArrow())){
+                        if(request!=ArrowSize.Unknown){
                             try {
-                                Arrows.Select(request);
-                                owned=false;
-                                return true;
+                                if(Arrows.Select(request)){
+                                    owned=false;
+                                    return true;
+                                }
+                                SizeResult=(int)request;
                             }catch(Exception ex){
+                                SizeResult=-1;
                                 SelectionError=ex.Message;
                                 signal();
                             }

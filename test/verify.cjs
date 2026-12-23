@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const {createHash} = require('node:crypto');
 const zlib = require('node:zlib');
-const { definitions, allFiles, arrows, hotspot, out, poses } = require('../art/art.cjs');
+const { definitions, allFiles, arrows, smallVariants, assetName, hotspot, out, poses } = require('../art/art.cjs');
 const root = path.resolve(__dirname, '..');
 const bytes = (...names) => fs.readFileSync(path.join(...names));
 const at = (b, off) => b.readUInt32LE(off);
@@ -36,7 +36,10 @@ function verifyCUR(cur, info) {
       assert(alpha(x,y)>120);
       statics.set(info.variant+n,cur.subarray(pos,pos+at(cur,p+8)));
     }
-    if(info.name==='UpArrow')assert(alpha(x,y)>120);
+    if(info.variant){
+      assert(alpha(x,y)>=200,info.base+' tip is too faint at '+n);
+      if(info.name!=='UpArrow')assert.deepEqual([x,y],hotspot(arrows[info.variant==='Large'?0:1],n));
+    }
     assert.equal(at(cur,p+8),40+n*n*4+n*4*Math.ceil(n/32));
     pos+=at(cur,p+8);
     rendered++;
@@ -47,7 +50,7 @@ for (const d of allFiles) {
   const f=d.base+(d.animated?'.ani':'.cur');
   const file=bytes(root,'cursors',f);
   same(file,bytes(out,'Windows',f),f);
-  const name = (d.variant==='Small' ? 'Arrow-Small' : d.name)+'.png';
+  const name = assetName(d)+'.png';
   same(bytes(root,'docs/art',name),bytes(out,'PNG/256px',d.base+'.png'),name);
   same(bytes(root,'docs/art/native',name),bytes(out,'PNG/48px',d.base+'.png'),'Native '+name);
   if(!d.animated){verifyCUR(file,d);continue;}
@@ -69,8 +72,17 @@ for (const d of allFiles) {
   assert.equal(off,file.length);assert.equal(animation.size,18);
 }
 assert.equal(definitions.length,17);
-assert.equal(allFiles.length,18);
-assert.equal(rendered,340);
+assert.equal(allFiles.length,23);
+assert.equal(rendered,470);
+assert.deepEqual(smallVariants.map(d=>d.name),['Arrow','Help','AppStarting','UpArrow','Pin','Person']);
+for (const d of smallVariants) {
+  const big=definitions[d.index-1];
+  assert.equal(big.name,d.name);
+  assert.equal(big.variant,'Large');
+  assert.equal(big.scale/d.scale,1.25);
+  const ext=d.animated?'.ani':'.cur';
+  assert(!bytes(root,'cursors',big.base+ext).equals(bytes(root,'cursors',d.base+ext)));
+}
 assert.equal(definitions[0],arrows[0]);
 assert.equal(arrows[0].variant,'Large');
 assert.equal(arrows[1].variant,'Small');
@@ -109,4 +121,4 @@ for (const arrow of arrows) {
   assert.equal(offset,frames.length);
 }
 assert.equal(tiltCount,1060);
-console.log('17 roles, 18 files, 340 embedded cursor images and 1,060 tilt frames passed.');
+console.log('17 roles, six arrow pairs, 23 files, 470 embedded cursor images and 1,060 tilt frames passed.');

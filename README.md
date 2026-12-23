@@ -8,7 +8,7 @@
 
 **Codex Shadow** includes 17 monochrome Windows cursors with white outlines and soft shadows. The link cursor is a hollow ring that keeps the click target visible.
 
-The Normal Select arrow comes in two sizes. **Large** is the default, with 25% more width and height than **Small**, the original arrow from version 1.1. Changing the size leaves the other 16 cursors untouched.
+**One size setting controls six arrows.** Normal Select, Help Select, Working in Background, Alternate Select, Location Select and Person Select change together. **Large** is the default. It increases arrow width and height by 25% over the original **Small** size. The other 11 cursors keep their dimensions.
 
 With **CodexTilt** enabled, the arrow tilts according to the direction and speed of horizontal movement. It holds a 6° left tilt while the primary mouse button is pressed and returns smoothly on release. The tip stays on the click point.
 
@@ -27,9 +27,13 @@ With **CodexTilt** enabled, the arrow tilts according to the direction and speed
 
 ## Get started
 
+**Prefer to use Windows alone?** The [cursors-only ZIP](https://github.com/Mingle180/Codex-Shadow/releases/latest/download/Codex-Shadow-Cursors.zip) includes two complete sets and no executable files. [Apply a set in Mouse Properties](#manual). Both rotating indicators work without an app.
+
+For the full Windows package, follow these steps.
+
 1. **Extract the Windows ZIP** to a folder you plan to keep. Leave `Setup.exe`, `CodexTilt.exe` and `cursors` together.
 2. **Open `Setup.exe`** and choose **Large** (default) or **Small**, then select **Apply cursors**. Setup saves the previous pointers for this Windows account.
-3. **Open `CodexTilt.exe`** to enable motion. Right-click its tray icon and select **Normal arrow size** to switch sizes. Windows retains your choice after you exit the app or restart your PC.
+3. **Open `CodexTilt.exe`** to enable motion. Right-click its tray icon and select **Arrow size** to switch sizes. Windows retains your choice after you exit the app or restart your PC.
 
 The Windows build targets **Windows 10 and 11 x64** with .NET Framework 4.8. No administrator access is required. The setup and tray menus use Simplified Chinese on Chinese-language systems and English elsewhere.
 
@@ -37,16 +41,16 @@ The Windows build targets **Windows 10 and 11 x64** with .NET Framework 4.8. No 
 
 [![All pointer roles on light and dark backgrounds, including the link ring and compact text cursor](docs/art/gallery.png)](https://mingle180.github.io/Codex-Shadow/#gallery)
 
-[Open the gallery](https://mingle180.github.io/Codex-Shadow/#gallery) to switch backgrounds, preview the two animated cursors or save individual PNGs. The size buttons in the demo also change the normal arrow in the gallery and its PNG download.
+[Open the gallery](https://mingle180.github.io/Codex-Shadow/#gallery) to switch backgrounds, preview the two animated cursors or save individual PNGs. Use either size control to update all six arrows, including their hover previews, animation and PNG downloads.
 
-The 17 roles use 18 files because the two normal arrows have separate files. The set includes 16 static `.cur` files and two 18-frame `.ani` files. Each file contains multiple resolutions.
+Each set includes 15 static `.cur` files and two 18-frame `.ani` files at multiple resolutions. Both sizes use the same question mark, spinner, location marker and person badge.
 
 ## Tray settings
 
 | Tray control | Action |
 | --- | --- |
 | Click the arrow icon | Pause or resume motion |
-| **Normal arrow size** | Switch between Large (default) and Small, even when motion is paused |
+| **Arrow size** | Resize all six arrows together, even when tilt is paused |
 | **Maximum tilt** | Choose 12°, 20° (default) or 26° |
 | **Lean left while pressed** | Toggle the 6° press effect independently |
 | **Exit and reset tilt** | Stop the app and keep the cursor theme |
@@ -55,12 +59,16 @@ Only **Normal Select** tilts. A held press takes priority over movement, includi
 
 The helper reads the current pointer and primary button state locally. It swaps pre-rendered arrow frames when the angle changes. It doesn't reposition the pointer, install input hooks, save movement history or use the network.
 
-<details>
-<summary><strong>Use the cursors without running an app</strong></summary>
+<a id="manual"></a>
 
-Extract the [cursors-only ZIP](https://github.com/Mingle180/Codex-Shadow/releases/latest/download/Codex-Shadow-Cursors.zip) to a permanent folder. Press **Win + R**, enter `main.cpl` and open **Pointers**. Choose a role, click **Browse** and select the matching numbered file. For **Normal Select**, use either `01-Arrow-Large.cur` (default) or `01-Arrow-Small.cur` (original). Save the scheme with **Save As**. The numbered files follow the Windows list order. The `Hand` file is the link ring.
+## Manual installation
 
-</details>
+1. Extract the [cursors-only ZIP](https://github.com/Mingle180/Codex-Shadow/releases/latest/download/Codex-Shadow-Cursors.zip) to a permanent folder.
+2. Press **Win + R**, enter `main.cpl` and open **Pointers**. Save your current scheme before making changes.
+3. For each role, select **Browse** and choose the matching numbered file from **one** folder, `cursors/Large` or `cursors/Small`. The `Hand` file is the link ring.
+4. Use **Save As** to name the scheme and select **Apply**. You can save both sizes as separate Windows schemes. For the second one, only the files numbered 01, 02, 03, 14, 16 and 17 need changing.
+
+Motion on the normal arrow and the tray menu require CodexTilt. To restore the previous pointers, choose your saved scheme before removing the files.
 
 <details>
 <summary><strong>Start at sign-in or restore the previous scheme</strong></summary>

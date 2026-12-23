@@ -15,7 +15,7 @@ namespace CodexTilt {
         internal ArrowSize InitialSize {
             get {
                 var path = Environment.ExpandEnvironmentVariables(profile.Read(0).Value ?? "");
-                return string.Equals(Path.GetFileName(path), Arrows.FileName(ArrowSize.Small),
+                return string.Equals(Path.GetFileName(path), Slots.FileName(0,ArrowSize.Small),
                     StringComparison.OrdinalIgnoreCase) && Arrows.Identify(path) == ArrowSize.Small
                     ? ArrowSize.Small : ArrowSize.Large;
             }
@@ -94,11 +94,14 @@ namespace CodexTilt {
                 Language.Pick("Windows pointer scheme paths cannot contain commas.", "Windows 指针方案路径不能含有英文逗号。"));
             Directory.CreateDirectory(target);
             var wanted = new Setting[Slots.Count];
-            string large = InstallFile(Arrows.FileName(ArrowSize.Large), CursorManifest.Hashes[0]);
-            string small = InstallFile(Arrows.FileName(ArrowSize.Small), CursorManifest.Small);
-            wanted[0] = new Setting(RegistryValueKind.ExpandString, size == ArrowSize.Small ? small : large);
-            for (int i = 1; i < Slots.Roles.Length; i++)
-                wanted[i] = new Setting(RegistryValueKind.ExpandString, InstallFile(Slots.FileName(i), CursorManifest.Hashes[i]));
+            for (int i = 0; i < Slots.Roles.Length; i++) {
+                string path = InstallFile(Slots.FileName(i), CursorManifest.Hashes[i]);
+                if (Slots.HasArrow(i)) {
+                    string small = InstallFile(Slots.FileName(i, ArrowSize.Small), CursorManifest.SmallHashes[i]);
+                    if (size == ArrowSize.Small) path = small;
+                }
+                wanted[i] = new Setting(RegistryValueKind.ExpandString, path);
+            }
             wanted[Slots.Name] = new Setting(RegistryValueKind.String, Slots.Scheme);
             wanted[Slots.Source] = new Setting(RegistryValueKind.DWord, "1");
             wanted[Slots.Saved] = new Setting(RegistryValueKind.String,
@@ -121,13 +124,15 @@ namespace CodexTilt {
                 throw;
             }
         }
-        // A 1.1 installation used 01-Arrow.cur. Accept that profile and either
-        // size of 1.2, but never take over a different scheme with the same name.
+        // 1.1 used no suffixes. 1.2 had size suffixes on Normal Select alone.
+        // Check every path before upgrading a saved scheme with our name.
         bool IsOwnScheme(Setting saved, Setting next) {
             if (saved.Value == null || saved.Same(next)) return true;
-            string suffix = next.Value.Substring(next.Value.IndexOf(','));
-            return new[] { "01-Arrow.cur", Arrows.FileName(ArrowSize.Large), Arrows.FileName(ArrowSize.Small) }
-                .Any(file => string.Equals(Path.Combine(target, file) + suffix, saved.Value, StringComparison.OrdinalIgnoreCase));
+            string[] paths = saved.Value.Split(',');
+            var versions = new[] { ArrowSize.Unknown, ArrowSize.Large, ArrowSize.Small };
+            return paths.Length == Slots.Roles.Length && Enumerable.Range(0, paths.Length).All(i =>
+                versions.Any(size => string.Equals(paths[i], Path.Combine(target, Slots.FileName(i,size)),
+                                                   StringComparison.OrdinalIgnoreCase)));
         }
         internal void Apply() { Apply(ArrowSize.Large); }
         internal void Apply(ArrowSize size) {

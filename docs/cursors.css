@@ -1,6 +1,6 @@
 [data-role="Arrow"]{--small:url("art/native/Arrow.png");--point:7 7;--fallback:11 11;}
-[data-role="Help"]{--small:url("art/native/Help.png");--point:9 9;--fallback:13 13;}
-[data-role="AppStarting"]{--small:url("art/native/AppStarting.png");--point:9 9;--fallback:13 13;--strip:url("art/AppStarting-strip.png");}
+[data-role="Help"]{--small:url("art/native/Help.png");--point:7 7;--fallback:11 11;}
+[data-role="AppStarting"]{--small:url("art/native/AppStarting.png");--point:7 7;--fallback:11 11;--strip:url("art/AppStarting-strip.png");}
 [data-role="Wait"]{--small:url("art/native/Wait.png");--point:16 16;--fallback:24 24;--strip:url("art/Wait-strip.png");}
 [data-role="Crosshair"]{--small:url("art/native/Crosshair.png");--point:16 16;--fallback:24 24;}
 [data-role="IBeam"]{--small:url("art/native/IBeam.png");--point:16 16;--fallback:24 24;}
@@ -11,8 +11,13 @@
 [data-role="SizeNWSE"]{--small:url("art/native/SizeNWSE.png");--point:16 16;--fallback:24 24;}
 [data-role="SizeNESW"]{--small:url("art/native/SizeNESW.png");--point:16 16;--fallback:24 24;}
 [data-role="SizeAll"]{--small:url("art/native/SizeAll.png");--point:16 16;--fallback:24 24;}
-[data-role="UpArrow"]{--small:url("art/native/UpArrow.png");--point:16 7;--fallback:24 10;}
+[data-role="UpArrow"]{--small:url("art/native/UpArrow.png");--point:16 4;--fallback:24 7;}
 [data-role="Hand"]{--small:url("art/native/Hand.png");--point:16 16;--fallback:24 24;}
-[data-role="Pin"]{--small:url("art/native/Pin.png");--point:9 9;--fallback:13 13;}
-[data-role="Person"]{--small:url("art/native/Person.png");--point:9 9;--fallback:13 13;}
+[data-role="Pin"]{--small:url("art/native/Pin.png");--point:7 7;--fallback:11 11;}
+[data-role="Person"]{--small:url("art/native/Person.png");--point:7 7;--fallback:11 11;}
 [data-role="Arrow-Small"]{--small:url("art/native/Arrow-Small.png");--point:9 9;--fallback:13 13;}
+[data-role="Help-Small"]{--small:url("art/native/Help-Small.png");--point:9 9;--fallback:13 13;}
+[data-role="AppStarting-Small"]{--small:url("art/native/AppStarting-Small.png");--point:9 9;--fallback:13 13;--strip:url("art/AppStarting-Small-strip.png");}
+[data-role="UpArrow-Small"]{--small:url("art/native/UpArrow-Small.png");--point:16 7;--fallback:24 10;}
+[data-role="Pin-Small"]{--small:url("art/native/Pin-Small.png");--point:9 9;--fallback:13 13;}
+[data-role="Person-Small"]{--small:url("art/native/Person-Small.png");--point:9 9;--fallback:13 13;}
