@@ -1,0 +1,48 @@
+name: Build Windows package
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    name: Build and verify unsigned Windows x64 package
+    runs-on: windows-2025
+    timeout-minutes: 10
+    steps:
+      - name: Check out the selected revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Compile both applications and check version metadata
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          .\build.ps1
+          $version = (Get-Content -LiteralPath package.json -Raw | ConvertFrom-Json).version + '.0'
+          foreach ($file in 'Setup.exe', 'CodexTilt.exe') {
+            $info = (Get-Item -LiteralPath "build/$file").VersionInfo
+            if ($info.ProductName -ne 'Codex Shadow' -or $info.ProductVersion -ne $version -or
+                $info.OriginalFilename -ne $file) {
+              throw "Unexpected product metadata for $file"
+            }
+            Write-Output "$file  $($info.ProductName)  $version"
+          }
+
+      - name: Package and verify each archive entry against its source
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          .\tools\package.ps1
+          Copy-Item -LiteralPath 'dist/Codex-Shadow-Windows-x64.zip' -Destination 'dist/Codex-Shadow-Windows-x64-unsigned.zip'
+
+      - name: Upload the verified unsigned ZIP
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          path: dist/Codex-Shadow-Windows-x64-unsigned.zip
+          archive: false
+          if-no-files-found: error
+          retention-days: 30
