@@ -1,0 +1,28 @@
+Codex Shadow  /  Cursors only
+English · 简体中文
+
+1. Extract the ZIP to a permanent location.
+2. Press Win + R, type main.cpl and open the Pointers tab.
+3. Save your current scheme, then click a role and choose Browse.
+4. Select the matching file from cursors. The numbers follow Windows order.
+   Use Save As to name the new scheme, then choose Apply.
+
+The hand role is a single ring. Point at the target with its clear center.
+The PNG folders contain previews. Use the .cur and .ani files in Windows.
+To undo, switch back to your original scheme before removing the files.
+This package contains no executables. Get the full Windows ZIP for tilt.
+
+1. 把压缩包解压到固定目录。
+2. 按 Win + R，输入 main.cpl，打开「指针」选项卡。
+3. 保存当前方案，再选中要更换的角色，点击「浏览」。
+4. 在 cursors 文件夹中按 Windows 列表顺序选择对应编号的光标。
+   点击「另存为」保存新方案，然后应用。
+
+Hand 是链接选择的单圆环，透明圆心就是点击位置。
+PNG 文件夹用于预览。Windows 使用的文件是 .cur 和 .ani。
+移除文件前，请先切回原来的指针方案。
+此压缩包不含可执行程序。需要弹性倾斜时请下载 Windows 完整版。
+
+Preview / 在线体验   https://mingle180.github.io/Codex-Shadow/
+Source / 源码        https://github.com/Mingle180/Codex-Shadow
+Cursor artwork / 光标图案   MIT · Mingle180

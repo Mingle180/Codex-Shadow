@@ -1,0 +1,17 @@
+[data-role="Arrow"]{--small:url("art/native/Arrow.png");--point:9 9;--fallback:13 13;}
+[data-role="Help"]{--small:url("art/native/Help.png");--point:9 9;--fallback:13 13;}
+[data-role="AppStarting"]{--small:url("art/native/AppStarting.png");--point:9 9;--fallback:13 13;--strip:url("art/AppStarting-strip.png");}
+[data-role="Wait"]{--small:url("art/native/Wait.png");--point:16 16;--fallback:24 24;--strip:url("art/Wait-strip.png");}
+[data-role="Crosshair"]{--small:url("art/native/Crosshair.png");--point:16 16;--fallback:24 24;}
+[data-role="IBeam"]{--small:url("art/native/IBeam.png");--point:16 16;--fallback:24 24;}
+[data-role="NWPen"]{--small:url("art/native/NWPen.png");--point:8 24;--fallback:11 37;}
+[data-role="No"]{--small:url("art/native/No.png");--point:16 16;--fallback:24 24;}
+[data-role="SizeNS"]{--small:url("art/native/SizeNS.png");--point:16 16;--fallback:24 24;}
+[data-role="SizeWE"]{--small:url("art/native/SizeWE.png");--point:16 16;--fallback:24 24;}
+[data-role="SizeNWSE"]{--small:url("art/native/SizeNWSE.png");--point:16 16;--fallback:24 24;}
+[data-role="SizeNESW"]{--small:url("art/native/SizeNESW.png");--point:16 16;--fallback:24 24;}
+[data-role="SizeAll"]{--small:url("art/native/SizeAll.png");--point:16 16;--fallback:24 24;}
+[data-role="UpArrow"]{--small:url("art/native/UpArrow.png");--point:16 7;--fallback:24 10;}
+[data-role="Hand"]{--small:url("art/native/Hand.png");--point:16 16;--fallback:24 24;}
+[data-role="Pin"]{--small:url("art/native/Pin.png");--point:9 9;--fallback:13 13;}
+[data-role="Person"]{--small:url("art/native/Person.png");--point:9 9;--fallback:13 13;}

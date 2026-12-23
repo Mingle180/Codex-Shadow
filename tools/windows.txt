@@ -1,0 +1,34 @@
+Codex Shadow  /  Windows x64
+English · 简体中文
+
+1. Extract the whole ZIP to a folder you plan to keep.
+2. Open Setup.exe and choose Apply cursors. You can stop here.
+3. For motion, open CodexTilt.exe. Try moving horizontally on the desktop.
+   Hold the primary button for a 6° left tilt. Release to return.
+
+Click the tray icon to pause. Right-click for 12°, 20° or 26°, to turn off
+the press effect, or to quit. Only the normal Windows arrow tilts.
+The tray utility does not start automatically at sign-in.
+
+To restore your previous scheme, exit CodexTilt and select Restore previous
+in Setup.exe. Setup keeps a backup and the cursor files in
+%LOCALAPPDATA%\CodexShadow for this account. Restore before removing them.
+
+Requires Windows 10 or 11 x64 and .NET Framework 4.8. Binaries are unsigned.
+
+1. 完整解压到准备长期使用的目录。
+2. 运行 Setup.exe，点击「应用光标」。只需要光标时到这一步即可。
+3. 需要动态倾斜时打开 CodexTilt.exe，在桌面空白处左右移动鼠标。
+   按住主键时左倾 6°，松开后回正。
+
+单击托盘图标可以暂停。右击可选择 12°、20° 或 26°，单独关闭「按住时左倾」
+或退出。只有正常箭头会倾斜。程序默认不会在登录时自动启动。
+
+恢复时先退出 CodexTilt，再在 Setup.exe 中选择「恢复原方案」。
+当前账户的备份及光标文件位于 %LOCALAPPDATA%\CodexShadow，恢复前请保留这个目录。
+
+适用于 Windows 10 和 11 x64，需要 .NET Framework 4.8。程序未进行代码签名。
+
+Preview / 在线体验   https://mingle180.github.io/Codex-Shadow/
+Source / 源码        https://github.com/Mingle180/Codex-Shadow
+Code & cursors / 代码与光标   MIT · Mingle180

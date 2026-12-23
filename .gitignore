@@ -1,0 +1,9 @@
+/build/
+/dist/
+/node_modules/
+*.user
+*.suo
+*.pdb
+.vs/
+.DS_Store
+Thumbs.db
