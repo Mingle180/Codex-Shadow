@@ -6,9 +6,11 @@
   <a href="README.md">English</a> &nbsp; / &nbsp; <strong>简体中文</strong> &nbsp;&nbsp; · &nbsp;&nbsp; <a href="https://mingle180.github.io/Codex-Shadow/zh/">在线体验 ↗</a> &nbsp;&nbsp; · &nbsp;&nbsp; <a href="https://github.com/Mingle180/Codex-Shadow/releases/latest">版本说明</a>
 </p>
 
-**Codex Shadow** 是一套包含 17 种指针的 Windows 光标，采用黑色主体、白色描边和柔和投影。链接指针是一个空心圆环，圆心就是点击位置，方便看清下面的内容。
+**Codex Shadow** 为 Windows 的 17 种指针状态提供统一的黑白光标，采用白色描边和柔和阴影。链接指针采用空心圆环，点击位置位于圆心。
 
-搭配 **CodexTilt**，正常箭头会随左右移动轻轻倾斜。**按住鼠标主键时，箭头向左倾斜 6°，松开才回正**。旋转中心始终在箭尖。
+「正常选择」箭头提供**大号**和**小号**两种尺寸。大号为默认选项，宽度和高度均比小号增加 25%。小号沿用 1.1 版的原始尺寸。切换大小仅影响正常箭头，其余 16 种光标保持不变。
+
+启用 **CodexTilt** 后，箭头会根据鼠标的水平移动方向和速度调整倾角。按住鼠标主键时，箭头保持左倾 6°，松开后平滑回正。旋转中心始终位于箭尖。
 
 <p align="center">
   <a href="https://github.com/Mingle180/Codex-Shadow/releases/latest/download/Codex-Shadow-Windows-x64.zip"><strong>↓ 下载 Windows x64 完整版</strong></a>
@@ -18,25 +20,33 @@
   <a href="https://github.com/Mingle180/Codex-Shadow/releases/latest/download/SHA256SUMS.txt">SHA-256 校验值</a>
 </p>
 
+> [!NOTE]
+> **数字签名说明**
+>
+> 本版本中的 Windows 可执行文件 `Setup.exe` 和 `CodexTilt.exe` 均未进行数字签名。请从 [GitHub Releases](https://github.com/Mingle180/Codex-Shadow/releases/latest) 下载压缩包，并对照 [SHA256SUMS.txt](https://github.com/Mingle180/Codex-Shadow/releases/latest/download/SHA256SUMS.txt) 核验文件完整性。SHA-256 校验值无法验证发布者身份。
+
 ## 开始使用
 
 1. **完整解压**到准备长期使用的目录，将 `Setup.exe`、`CodexTilt.exe` 和 `cursors` 文件夹放在一起。
-2. **打开 `Setup.exe`**，选择「应用光标」。程序会先备份当前账户原来的指针方案。
-3. **按需打开 `CodexTilt.exe`**。在桌面空白处左右移动鼠标，再按住主键，松开后就能看到回正效果。
+2. **打开 `Setup.exe`**，选择「大号」（默认）或「小号」，再点击「应用光标」。程序会先备份当前账户的原指针方案。
+3. **按需启动 `CodexTilt.exe`**。右击托盘图标，选择「正常选择箭头大小」即可切换尺寸。退出程序或重启电脑后，Windows 会保留所选尺寸。
 
-适用于 **Windows 10 和 11 x64**，需要 .NET Framework 4.8。程序未进行代码签名，无需管理员权限。中文系统显示简体中文界面，其他系统默认显示英文。
+适用于 **Windows 10 和 11 x64**，需要 .NET Framework 4.8。安装和使用均无需管理员权限。中文系统显示简体中文界面，其他系统默认显示英文。
 
 ## 全套光标
 
 [![深浅背景下的 17 种光标，包括链接圆环和小号文本光标](docs/art/gallery-zh.png)](https://mingle180.github.io/Codex-Shadow/zh/#gallery)
 
-在[在线图鉴](https://mingle180.github.io/Codex-Shadow/zh/#gallery)里可以切换深浅背景、查看两种动态指针，或单独保存透明 PNG。套装包含 15 个静态 `.cur` 和 2 个 18 帧动态 `.ani` 文件，每个文件均内置多档尺寸。
+在[在线图鉴](https://mingle180.github.io/Codex-Shadow/zh/#gallery)中可以切换深浅背景、查看两种动态光标，或单独保存透明 PNG。演示区的大小按钮会同步切换图鉴中的正常箭头及对应的 PNG。
 
-## 调整手感
+两种尺寸的正常箭头各有独立文件，因此 17 种指针状态共对应 18 个文件，包括 16 个静态 `.cur` 文件和 2 个 18 帧动态 `.ani` 文件。每个文件均内置多档分辨率。
+
+## 托盘设置
 
 | 托盘操作 | 效果 |
 | --- | --- |
 | 单击箭头图标 | 暂停或恢复倾斜 |
+| 正常选择箭头大小 | 大号（默认）或小号，暂停倾斜时也可切换 |
 | 最大倾角 | 轻微 12°、标准 20°（默认）、明显 26° |
 | 按住时左倾 | 单独开关 6° 的按压反馈 |
 | 退出并还原箭头 | 结束程序，保留静态光标方案 |
@@ -48,7 +58,7 @@
 <details>
 <summary><strong>不运行程序，手动安装光标</strong></summary>
 
-把[纯光标包](https://github.com/Mingle180/Codex-Shadow/releases/latest/download/Codex-Shadow-Cursors.zip)解压到固定目录。按 **Win + R**，输入 `main.cpl`，打开「指针」选项卡。选中要替换的角色，点击「浏览」，选择对应编号的文件。完成后可通过「另存为」保存方案。文件按 Windows 指针列表顺序编号，其中 `Hand` 是链接圆环。
+把[纯光标包](https://github.com/Mingle180/Codex-Shadow/releases/latest/download/Codex-Shadow-Cursors.zip)解压到固定目录。按 **Win + R**，输入 `main.cpl`，打开「指针」选项卡。选中要替换的角色，点击「浏览」，选择对应编号的文件。「正常选择」使用 `01-Arrow-Large.cur`（默认大号）或 `01-Arrow-Small.cur`（原版小号），二选一即可。完成后可通过「另存为」保存方案。文件按 Windows 指针列表顺序编号，其中 `Hand` 是链接圆环。
 
 </details>
 

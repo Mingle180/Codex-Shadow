@@ -2,8 +2,9 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const {createHash} = require('node:crypto');
 const zlib = require('node:zlib');
-const { definitions, hotspot, out, poses } = require('../art/art.cjs');
+const { definitions, allFiles, arrows, hotspot, out, poses } = require('../art/art.cjs');
 const root = path.resolve(__dirname, '..');
 const bytes = (...names) => fs.readFileSync(path.join(...names));
 const at = (b, off) => b.readUInt32LE(off);
@@ -33,7 +34,7 @@ function verifyCUR(cur, info) {
       for (const xx of [x-1,x]) for (const yy of [y-1,y]) assert.equal(alpha(xx,yy),0);
     if(info.name==='Arrow'){
       assert(alpha(x,y)>120);
-      statics.set(n,cur.subarray(pos,pos+at(cur,p+8)));
+      statics.set(info.variant+n,cur.subarray(pos,pos+at(cur,p+8)));
     }
     if(info.name==='UpArrow')assert(alpha(x,y)>120);
     assert.equal(at(cur,p+8),40+n*n*4+n*4*Math.ceil(n/32));
@@ -42,11 +43,13 @@ function verifyCUR(cur, info) {
   });
   assert.equal(pos,cur.length);
 }
-for (const d of definitions) {
+for (const d of allFiles) {
   const f=d.base+(d.animated?'.ani':'.cur');
   const file=bytes(root,'cursors',f);
   same(file,bytes(out,'Windows',f),f);
-  same(bytes(root,'docs/art',d.name+'.png'), bytes(out,'PNG/256px',d.base+'.png'),d.name+'.png');
+  const name = (d.variant==='Small' ? 'Arrow-Small' : d.name)+'.png';
+  same(bytes(root,'docs/art',name),bytes(out,'PNG/256px',d.base+'.png'),name);
+  same(bytes(root,'docs/art/native',name),bytes(out,'PNG/48px',d.base+'.png'),'Native '+name);
   if(!d.animated){verifyCUR(file,d);continue;}
   assert.equal(file.toString('ascii',0,4),'RIFF');
   assert.equal(file.toString('ascii',8,12),'ACON');
@@ -60,35 +63,50 @@ for (const d of definitions) {
     assert.equal(file.toString('ascii',off,off+4),'icon');
     const len=at(file,off+4),cur=file.subarray(off+8,off+8+len);
     verifyCUR(cur,d);
-    animation.add(require('node:crypto').createHash('sha256').update(cur).digest('hex'));
+    animation.add(createHash('sha256').update(cur).digest('hex'));
     off+=8+len+(len%2);
   }
   assert.equal(off,file.length);assert.equal(animation.size,18);
 }
 assert.equal(definitions.length,17);
-assert.equal(rendered,330);
-const frames=bytes(root,'src/assets/frames.bin');
-same(frames,bytes(out,'frames.bin'),'Tilt frames');
+assert.equal(allFiles.length,18);
+assert.equal(rendered,340);
+assert.equal(definitions[0],arrows[0]);
+assert.equal(arrows[0].variant,'Large');
+assert.equal(arrows[1].variant,'Small');
+assert.equal(arrows[0].scale/arrows[1].scale,1.25);
+assert.equal(createHash('sha256').update(bytes(root,'cursors','01-Arrow-Small.cur')).digest('hex'),
+  '0427b9cd08aa092c865e97731d08b3111dc01af0747f81c0761902700e4568ed','Small must preserve the original 1.1 artwork and hotspots');
 same(bytes(root,'src/assets/tray.ico'),bytes(out,'tray.ico'),'Tray icon');
-assert.equal(frames.toString('ascii',0,4),'TILT');
-assert.equal(at(frames,4),26);
-assert.equal(at(frames,8),10);
-let offset=12;
-for(const size of poses) {
-  const n=at(frames,offset),stride=at(frames,offset+4),len=at(frames,offset+8);
-  assert.equal(n,size);
-  offset+=12;
-  const raw=zlib.gunzipSync(frames.subarray(offset,offset+len));
-  assert.equal(raw.length,53*stride);
-  for (let i=0;i<53;i++){
-    const f=raw.subarray(i*stride,(i+1)*stride);
-    const [x,y]=hotspot(definitions[0],n);
-    assert.equal(f.readUInt16LE(0), x);
-    assert.equal(f.readUInt16LE(2), y);
-    assert(f[44+4*((n-y-1)*n+x)+3] > 120);
-    if(i===26)same(statics.get(n),f.subarray(4),'Neutral frame at '+n);
+let tiltCount=0;
+for (const arrow of arrows) {
+  const table=arrow.variant==='Small'?'frames-small.bin':'frames.bin';
+  const frames=bytes(root,'src/assets',table);
+  same(frames,bytes(out,table),arrow.variant+' tilt frames');
+  assert.equal(frames.toString('ascii',0,4),'TILT');
+  assert.equal(at(frames,4),26);
+  assert.equal(at(frames,8),10);
+  let offset=12;
+  for(const size of poses) {
+    const n=at(frames,offset),stride=at(frames,offset+4),len=at(frames,offset+8);
+    assert.equal(n,size);
+    offset+=12;
+    const raw=zlib.gunzipSync(frames.subarray(offset,offset+len));
+    const normal=statics.get(arrow.variant+n);
+    assert.equal(stride,4+normal.length);
+    assert.equal(raw.length,53*stride);
+    for (let i=0;i<53;i++){
+      const f=raw.subarray(i*stride,(i+1)*stride);
+      const [x,y]=hotspot(arrow,n);
+      assert.equal(f.readUInt16LE(0), x);
+      assert.equal(f.readUInt16LE(2), y);
+      assert(f[44+4*((n-y-1)*n+x)+3] >= 200);
+      if(i===26)same(normal,f.subarray(4),arrow.variant+' neutral frame at '+n);
+      tiltCount++;
+    }
+    offset+=len;
   }
-  offset+=len;
+  assert.equal(offset,frames.length);
 }
-assert.equal(offset,frames.length);
-console.log('17 cursor files, 330 embedded cursor images and 530 tilt frames passed.');
+assert.equal(tiltCount,1060);
+console.log('17 roles, 18 files, 340 embedded cursor images and 1,060 tilt frames passed.');

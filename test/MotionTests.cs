@@ -106,13 +106,13 @@ namespace CodexTilt {
        Console.WriteLine("Consecutive Windows cursor samples: "+success+"/256");
        Assert(success==256,"Repeated GetCursorInfo failed on a reused structure.");
    }
-   static void Benchmark(int n,bool live) {
+   static void Benchmark(int n,bool live,ArrowSize style) {
        var ci=new Native.CursorInfo{size=Native.InfoSize};
        Assert(Native.GetCursorInfo(ref ci),"Cursor sample before benchmark");
        var handle=Native.LoadCursorW(IntPtr.Zero,new IntPtr(Native.Normal));
        Console.WriteLine("System size "+n+" dpi "+Native.GetDpiForSystem()+", foreground arrow="+(handle==ci.handle)+", flags="+ci.flags);
        int px,py; string baseline=Read(handle,n,out px,out py);
-       using(var clock=new Clock())using(var bank=new Frames(n)){
+       using(var clock=new Clock())using(var bank=new Frames(n,style)){
           if(live)Assert(baseline==Read(bank.At(0),n,out px,out py),"Different current cursor, skipped.");
           var process=Process.GetCurrentProcess();
           var changes=new List<double>(480);var gaps=new List<double>(480);
@@ -158,17 +158,22 @@ namespace CodexTilt {
       try{
         Native.SetProcessDpiAwarenessContext(new IntPtr(-4));
         bool live=args.Length==1 && args[0]=="--live";
-        string path=live?Native.ConfiguredArrow():System.IO.Path.GetFullPath(@"cursors\01-Arrow.cur");
-        Assert(Native.ExpectedFile(path),"Run from the repository root. Live tests require the matching arrow.");
+        var active=live?Arrows.Identify(Native.ConfiguredArrow()):ArrowSize.Large;
+        Assert(active!=ArrowSize.Unknown,"A live test requires the matching arrow.");
         TestCursorPolling();
         TestClick();
         if(!live){
-           foreach(int n in new int[]{32,40,48,56,64,72,80,96,112,128})using(var b=new Frames(n))Verify(b,path);
+           foreach(var style in new[]{ArrowSize.Large,ArrowSize.Small}){
+             string path=System.IO.Path.GetFullPath(System.IO.Path.Combine("cursors",Arrows.FileName(style)));
+             Assert(Arrows.Identify(path)==style,"Static arrow mismatch: "+style);
+             Console.WriteLine("Checking "+style);
+             foreach(int n in new int[]{32,40,48,56,64,72,80,96,112,128})using(var b=new Frames(n,style))Verify(b,path);
+           }
            foreach(int fps in new int[]{60,120,165}){
              int slow=TestMotion(fps,250),fast=TestMotion(fps,1800);Assert(slow<fast,"Speed response");
            }
         }
-        Benchmark(Native.GetSystemMetrics(13),live);
+        Benchmark(Native.GetSystemMetrics(13),live,active);
         return 0;
       }catch(Exception e){Console.Error.WriteLine(e.ToString());return 1;}
    }

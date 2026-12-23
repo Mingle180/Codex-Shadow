@@ -1,4 +1,4 @@
-[data-role="Arrow"]{--small:url("art/native/Arrow.png");--point:9 9;--fallback:13 13;}
+[data-role="Arrow"]{--small:url("art/native/Arrow.png");--point:7 7;--fallback:11 11;}
 [data-role="Help"]{--small:url("art/native/Help.png");--point:9 9;--fallback:13 13;}
 [data-role="AppStarting"]{--small:url("art/native/AppStarting.png");--point:9 9;--fallback:13 13;--strip:url("art/AppStarting-strip.png");}
 [data-role="Wait"]{--small:url("art/native/Wait.png");--point:16 16;--fallback:24 24;--strip:url("art/Wait-strip.png");}
@@ -15,3 +15,4 @@
 [data-role="Hand"]{--small:url("art/native/Hand.png");--point:16 16;--fallback:24 24;}
 [data-role="Pin"]{--small:url("art/native/Pin.png");--point:9 9;--fallback:13 13;}
 [data-role="Person"]{--small:url("art/native/Person.png");--point:9 9;--fallback:13 13;}
+[data-role="Arrow-Small"]{--small:url("art/native/Arrow-Small.png");--point:9 9;--fallback:13 13;}

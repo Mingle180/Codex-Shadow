@@ -8,37 +8,53 @@ using System.Windows.Forms;
 [assembly: AssemblyTitle("Codex Shadow Setup")]
 [assembly: AssemblyDescription("Apply or restore a Windows pointer scheme for the current user")]
 [assembly: AssemblyProduct("Codex Shadow")]
-[assembly: AssemblyVersion("1.1.0.0")]
+[assembly: AssemblyVersion("1.2.0.0")]
 
 namespace CodexTilt {
     internal sealed class Setup : Form {
         readonly Scheme scheme;
         readonly Label status;
         readonly Button apply, restore;
-        readonly Bitmap strip;
+        readonly RadioButton large, small;
+        readonly Bitmap strip, stripSmall;
         static string L(string en, string zh) { return Language.Pick(en, zh); }
+        static Bitmap Illustration(string file) {
+            using (var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream(file))
+            using (var img = Image.FromStream(stream)) return new Bitmap(img);
+        }
 
         public Setup() {
             scheme = Scheme.ForUser();
             Text = L("Codex Shadow   /   Cursors", "Codex Shadow   /   光标");
             Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
             StartPosition = FormStartPosition.CenterScreen;
-            ClientSize = new Size(494, 374);
+            ClientSize = new Size(494, 427);
             FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximizeBox = false;
             BackColor = Color.FromArgb(250,249,246);
             ForeColor = Color.FromArgb(24,24,24);
             Font = new Font("Segoe UI", 10);
-            using (var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream("strip.png"))
-            using (var img = Image.FromStream(stream)) strip = new Bitmap(img);
-            Controls.Add(new PictureBox { Image=strip, SizeMode=PictureBoxSizeMode.StretchImage,
-                Bounds=new Rectangle(0,0,494,108), TabStop=false });
+            strip = Illustration("strip.png");
+            stripSmall = Illustration("strip-small.png");
+            var preview = new PictureBox { Image=strip, SizeMode=PictureBoxSizeMode.StretchImage,
+                Bounds=new Rectangle(0,0,494,108), TabStop=false };
+            Controls.Add(preview);
             Controls.Add(new Label { Text="Codex Shadow", Font=new Font(Font.FontFamily, 21, FontStyle.Bold),
                 Bounds=new Rectangle(23,122,452,48) });
             Controls.Add(new Label { Bounds=new Rectangle(26,174,451,62),
                 Text=L("Apply 17 cursors for this Windows account. Your previous pointers are saved on this PC for restoration.",
                     "为当前 Windows 账户应用全套 17 种光标。旧方案将备份在这台电脑上，随时可以恢复。") });
-            status = new Label { Bounds=new Rectangle(26,238,447,60), ForeColor=Color.FromArgb(74,73,69),
+            Controls.Add(new Label { Bounds=new Rectangle(26,237,180,36),
+                Text=L("Normal arrow size", "正常选择箭头大小"), Font=new Font(Font,FontStyle.Bold) });
+            large = new RadioButton { Bounds=new Rectangle(211,231,146,36), Text=L("Large (default)", "大号（默认）"),
+                AccessibleName=L("Large arrow", "大号箭头") };
+            small = new RadioButton { Bounds=new Rectangle(359,231,111,36), Text=L("Small", "小号"),
+                AccessibleName=L("Small arrow", "小号箭头") };
+            Controls.Add(large);
+            Controls.Add(small);
+            small.CheckedChanged += delegate { preview.Image=small.Checked ? stripSmall : strip; };
+            if (scheme.InitialSize == ArrowSize.Small) small.Checked=true; else large.Checked=true;
+            status = new Label { Bounds=new Rectangle(26,287,447,64), ForeColor=Color.FromArgb(74,73,69),
                 Text=L("For motion, open CodexTilt.exe after applying the cursors. You can also use the set on its own.",
                     "需要倾斜效果时，应用后打开 CodexTilt.exe 即可。") };
             Controls.Add(status);
@@ -52,7 +68,7 @@ namespace CodexTilt {
         }
 
         Button MakeButton(int x, string text, bool dark) {
-            var b = new Button { Text=text, Bounds=new Rectangle(x,306,213,42),
+            var b = new Button { Text=text, Bounds=new Rectangle(x,359,213,42),
                 FlatStyle=FlatStyle.Flat, ForeColor=dark ? Color.White : ForeColor,
                 BackColor=dark ? ForeColor : BackColor, Cursor=Cursors.Hand };
             b.FlatAppearance.BorderSize = dark ? 0 : 1;
@@ -68,7 +84,7 @@ namespace CodexTilt {
             apply.Enabled = restore.Enabled = false;
             UseWaitCursor = true;
             try {
-                if (install) scheme.Apply(); else scheme.Restore();
+                if (install) scheme.Apply(small.Checked ? ArrowSize.Small : ArrowSize.Large); else scheme.Restore();
                 status.Text = install ? L("Applied. Open CodexTilt.exe to add motion. Run Setup.exe again to restore your previous pointers.",
                     "应用成功。打开 CodexTilt.exe 可启用倾斜。再次运行 Setup.exe 即可恢复原方案。") :
                     L("Your previous pointers have been restored.", "已恢复原来的光标方案。");
@@ -82,6 +98,7 @@ namespace CodexTilt {
         }
         protected override void Dispose(bool disposing) {
             if (disposing && strip != null) strip.Dispose();
+            if (disposing && stripSmall != null) stripSmall.Dispose();
             base.Dispose(disposing);
         }
         [STAThread] static void Main() {

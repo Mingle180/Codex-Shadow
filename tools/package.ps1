@@ -10,13 +10,16 @@ try {
     [void][IO.Directory]::CreateDirectory($out)
     $full = [ordered]@{ 'Setup.exe'='build/Setup.exe'; 'CodexTilt.exe'='build/CodexTilt.exe'; 'README.txt'='tools/windows.txt'; 'LICENSE'='LICENSE' }
     $art = [ordered]@{ 'README.txt'='tools/cursors.txt'; 'LICENSE'='LICENSE' }
-    $inputs = @(Get-ChildItem -LiteralPath 'cursors' -File | Where-Object { $_.Name -match '^\d\d-[A-Za-z]+\.(cur|ani)$' } | Sort-Object Name)
-    if ($inputs.Count -ne 17) { throw 'Missing cursors.' }
+    $inputs = @(Get-ChildItem -LiteralPath 'cursors' -File | Where-Object { $_.Name -match '^(01-Arrow-(Large|Small)|\d\d-[A-Za-z]+)\.(cur|ani)$' } | Sort-Object Name)
+    if ($inputs.Count -ne 18 -or '01-Arrow-Large.cur' -notin $inputs.Name -or '01-Arrow-Small.cur' -notin $inputs.Name) {
+        throw 'Expected 17 roles, including both sizes of the normal arrow.'
+    }
     foreach ($f in $inputs) {
         $relative = 'cursors/' + $f.Name
         $full[$relative] = $relative
         $art[$relative] = $relative
         $role = $f.BaseName.Substring(3)
+        if ($role -eq 'Arrow-Large') { $role = 'Arrow' }
         $art["PNG/256px/$($f.BaseName).png"] = "docs/art/$role.png"
         $art["PNG/48px/$($f.BaseName).png"] = "docs/art/native/$role.png"
     }

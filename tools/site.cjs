@@ -1,6 +1,6 @@
 // Generate two static, linkable language editions. The site needs no build on GitHub Pages.
 const fs = require('node:fs');
-const {definitions,hotspot} = require('../art/art.cjs');
+const {definitions,arrows,hotspot} = require('../art/art.cjs');
 const {version} = require('../package.json');
 const repo = 'https://github.com/Mingle180/Codex-Shadow';
 const site = 'https://mingle180.github.io/Codex-Shadow/';
@@ -25,23 +25,28 @@ function page(zh){
   const l=(en,cn)=>zh?cn:en, base=zh?'../':'',here=site+(zh?'zh/':'');
   const gallery = l('Cursor gallery','光标图鉴'), install=l('Installation','安装指南');
   const dl=l('Download for Windows','下载 Windows 版'),onlyLabel=l('Cursors only','仅下载光标');
-  const intro=l('17 monochrome cursors for Windows. With CodexTilt, the arrow follows your movement, leans left while you press and springs back on release.',
-    '为 Windows 设计的 17 款黑白光标。开启 CodexTilt 后，箭头随移动倾斜，按住时向左轻偏，松开才回正。');
+  const intro=l('Codex Shadow includes 17 monochrome cursors for Windows. With CodexTilt enabled, the arrow tilts with horizontal movement. It holds a 6° left tilt while the primary button is pressed and returns smoothly on release.',
+    'Codex Shadow 为 Windows 提供 17 种黑白光标。启用 CodexTilt 后，箭头会根据鼠标的水平移动方向和速度调整倾角。按住鼠标主键时，箭头保持左倾 6°，松开后平滑回正。');
   const title=l('Codex Shadow — Windows cursors with a gentle tilt','Codex Shadow — 带弹性倾斜的 Windows 光标');
   const items=order.map(i=>{
     const d=definitions[i],name=l(roles[i],d.label);
     const url=base+'art/'+d.name+'.png';
-    return `<a class="item" data-role="${d.name}" href="${url}" download="Codex-Shadow-${d.name}.png" aria-label="${name} · ${l('Download PNG','下载 PNG')}">
+    const file=d.name+(i===0?'-Large':'');
+    const describe=size=>name+' · '+size+' · '+l('Download PNG','下载 PNG');
+    const attrs=i===0?` data-large="${describe(l('Large','大号'))}" data-small="${describe(l('Small','小号'))}"`:'';
+    return `<a class="item" data-role="${d.name}"${attrs} href="${url}" download="Codex-Shadow-${file}.png" aria-label="${i===0?describe(l('Large','大号')):name+' · '+l('Download PNG','下载 PNG')}">
        <span class="preview${d.animated?' animated':''}"><img src="${url}" alt="" width="132" height="132"></span>
-       <span>${name}</span>${icon('download')}</a>`;
+       <span>${name}${i===0?`<span class="variant" data-large="${l('Large','大号')}" data-small="${l('Small','小号')}"> · ${l('Large','大号')}</span>`:''}</span>${icon('download')}</a>`;
   }).join('\n');
   const steps = [
     [l('Extract the ZIP','解压完整压缩包'),l('Keep <code>Setup.exe</code>, <code>CodexTilt.exe</code> and the <code>cursors</code> folder together.','将 <code>Setup.exe</code>、<code>CodexTilt.exe</code> 和 <code>cursors</code> 文件夹放在同一目录中。')],
-    [l('Apply all 17 cursors','应用整套光标'),l('Open <code>Setup.exe</code> and choose <b>Apply cursors</b>. Your previous pointers are saved for this account.','运行 <code>Setup.exe</code>，选择<b>应用光标</b>。安装器会先备份当前账户的旧方案。')],
-    [l('Add tilt if you like','按需开启倾斜'),l('Open <code>CodexTilt.exe</code>. Click the tray icon to pause or resume. Right-click to set the maximum angle or quit.','打开 <code>CodexTilt.exe</code>。单击托盘图标即可暂停或恢复，右击可调整最大倾角或退出。')]
+    [l('Choose the normal arrow size','选择正常箭头的大小'),l('Open <code>Setup.exe</code>, select <b>Large</b> (default) or <b>Small</b>, then choose <b>Apply cursors</b>. Setup saves your previous scheme before applying all 17 cursors.','运行 <code>Setup.exe</code>，选择<b>大号</b>（默认）或<b>小号</b>，再点击<b>应用光标</b>。安装器会先备份原方案，再应用整套光标。')],
+    [l('Enable tilt (optional)','按需启用倾斜效果'),l('Open <code>CodexTilt.exe</code>. Click its tray icon to pause or resume. Right-click and choose <b>Normal arrow size</b> to switch sizes at any time.','打开 <code>CodexTilt.exe</code>。单击托盘图标可暂停或恢复倾斜。右击图标，选择<b>正常选择箭头大小</b>，即可随时切换尺寸。')]
   ];
   const faq = [
-    [l('Can I use the cursors without the app?','能只用光标吗？'),l('Yes. Download the <a href="'+only+'">cursors-only ZIP</a> and extract it to a permanent folder. Press <kbd>Win</kbd> + <kbd>R</kbd>, enter <code>main.cpl</code> and open <b>Pointers</b>. Select a role, choose <b>Browse</b> and pick its numbered file.','可以。<a href="'+only+'">下载纯光标包</a>后解压到固定目录。按 <kbd>Win</kbd> + <kbd>R</kbd>，输入 <code>main.cpl</code>，打开<b>指针</b>选项卡。选中角色，点击<b>浏览</b>，选择对应编号的文件。')],
+    [l('What changes when I switch sizes?','切换大小会影响其他光标吗？'),l('Only the Normal Select arrow changes. Large is the default and is 25% wider and taller than Small, the original arrow. Windows keeps your choice after you exit CodexTilt or restart the computer. The size buttons on this page only change the preview and the arrow PNG.','只有「正常选择」箭头会改变。小号沿用原版尺寸，默认的大号宽、高各增加 25%。退出 CodexTilt 或重启电脑后，Windows 会保留所选尺寸。网页上的大小选项仅影响预览和下载的箭头 PNG。')],
+    [l('Are the Windows apps digitally signed?','Windows 程序是否已进行数字签名？'),l('Neither <code>Setup.exe</code> nor <code>CodexTilt.exe</code> is digitally signed in this release. Download the ZIP from <a href="'+repo+'/releases/latest">GitHub Releases</a> and compare its SHA-256 hash with the corresponding entry in <a href="'+repo+'/releases/latest/download/SHA256SUMS.txt">SHA256SUMS.txt</a>. A matching hash verifies file integrity but does not establish publisher identity.','本版本中的 <code>Setup.exe</code> 和 <code>CodexTilt.exe</code> 均未进行数字签名。请从 <a href="'+repo+'/releases/latest">GitHub Releases</a> 下载压缩包，并将其 SHA-256 校验值与 <a href="'+repo+'/releases/latest/download/SHA256SUMS.txt">SHA256SUMS.txt</a> 中的对应条目进行比对。校验值可用于核验文件完整性，无法验证发布者身份。')],
+    [l('Can I use the cursors without the app?','能只用光标吗？'),l('Yes. Download the <a href="'+only+'">cursors-only ZIP</a> and extract it to a permanent folder. Press <kbd>Win</kbd> + <kbd>R</kbd>, enter <code>main.cpl</code> and open <b>Pointers</b>. Select a role, choose <b>Browse</b> and pick its numbered file. For Normal Select, choose either <code>01-Arrow-Large.cur</code> or <code>01-Arrow-Small.cur</code>.','可以。<a href="'+only+'">下载纯光标包</a>后解压到固定目录。按 <kbd>Win</kbd> + <kbd>R</kbd>，输入 <code>main.cpl</code>，打开<b>指针</b>选项卡。选中角色，点击<b>浏览</b>，选择对应编号的文件。「正常选择」可选用 <code>01-Arrow-Large.cur</code> 或 <code>01-Arrow-Small.cur</code>。')],
     [l('Why does the arrow sometimes stay still?','有时为什么看不到倾斜？'),l('Tilt follows side-to-side motion on the normal Windows arrow. Text, links, games and apps that draw their own pointers keep their usual behavior. Try a quick horizontal sweep over a blank part of the desktop.','倾斜只跟随 Windows 正常箭头的水平移动。文本光标、链接圆环和应用自绘的指针都不会倾斜。可以在桌面空白处快速左右移动试试。')],
     [l('Does it change where I click?','倾斜会改变点击位置吗？'),l('The arrow rotates around its tip. Windows still controls the pointer position. CodexTilt keeps the motion calculation on your computer and does not save a movement history.','箭头绕尖端旋转，鼠标位置始终由 Windows 控制。所有计算都在本机完成，CodexTilt 不保存移动轨迹。')],
     [l('How do I restore my old pointers?','怎么恢复原来的光标？'),l('Exit CodexTilt from the tray. Reopen <code>Setup.exe</code>, choose <b>Restore previous</b> and confirm. If you applied the files manually, choose your old scheme in Mouse Properties.','从托盘退出 CodexTilt。重新打开 <code>Setup.exe</code>，点击<b>恢复原方案</b>并确认。如果曾手动设置，请在鼠标属性里选择原来的方案。')]
@@ -89,10 +94,14 @@ function page(zh){
 <p>${intro}</p>
 <div class="downloads"><a class="primary" href="${full}">${icon('windows')}${dl}${icon('download')}</a>
 <a class="bare" href="${only}">${onlyLabel}${icon('download')}</a></div>
+<div class="signature">${l('The Windows apps are not digitally signed.','本版本的 Windows 程序尚未进行数字签名。')} <a href="${repo}/releases/latest/download/SHA256SUMS.txt">${l('SHA-256 checksums','SHA-256 校验值')}</a></div>
 </div>
 <div class="stage" id="demo" aria-label="${l('Interactive tilt preview','倾斜效果预览')}">
-  <div class="stage-top"><span>CODEXTILT</span><span class="readout" aria-hidden="true">0°</span></div>
-  <div class="pad" tabindex="0" role="button" aria-label="${l('Move or press and hold to try tilt. Use the arrow keys or hold Enter.','移动或按住体验倾斜，也可以使用左右方向键或按住回车键。')}">
+  <div class="stage-top">
+    <div class="switch sizes" role="group" aria-label="${l('Normal arrow size','正常选择箭头大小')}">
+      <button data-size="large" aria-pressed="true">${l('Large','大号')}</button><button data-size="small" aria-pressed="false">${l('Small','小号')}</button>
+    </div><span class="readout" aria-hidden="true">0°</span></div>
+  <div class="pad" data-role="Arrow" tabindex="0" role="button" aria-label="${l('Move or press and hold to try tilt. Use the arrow keys or hold Enter.','移动或按住体验倾斜，也可以使用左右方向键或按住回车键。')}">
     <svg class="dial" viewBox="0 0 440 440" fill="none" stroke="currentColor" aria-hidden="true">
       ${dial}
       <g id="needle"><path d="M214 15h12l-6 8Z" stroke="none" fill="currentColor"/></g>
@@ -116,7 +125,7 @@ function page(zh){
     </div>
   </div>
   <div class="grid">${items}
-    <a class="all" href="${only}">${icon('download')}<span>${l('All 17 cursors','下载全部 17 枚')}</span></a>
+    <a class="all" href="${only}">${icon('download')}<span>${l('All 17 cursors','下载全部光标')}</span></a>
   </div>
 </section>
 <section class="wrap install" id="setup">
@@ -138,7 +147,7 @@ function page(zh){
 </body></html>`;
 }
 fs.mkdirSync('docs/zh',{recursive:true});
-const rules = definitions.map(d=>{
+const rules = [...definitions,{...arrows[1],name:'Arrow-Small'}].map(d=>{
   const strip = d.animated?`--strip:url("art/${d.name}-strip.png");`:'';
   return `[data-role="${d.name}"]{--small:url("art/native/${d.name}.png");--point:${hotspot(d,32).join(' ')};--fallback:${hotspot(d,48).join(' ')};${strip}}`;
 });

@@ -1,5 +1,5 @@
 const fs=require('fs'),path=require('path'),assert=require('assert/strict');
-const {out,definitions,poses,hotspot,sprite}=require('./art.cjs');
+const {out,allFiles,poses,hotspot,sprite}=require('./art.cjs');
 const sharp=require('sharp');
 const pngRoot=path.join(out,'PNG'),curRoot=path.join(out,'Windows');
 const pngDir=n=>path.join(pngRoot,n+'px');
@@ -74,15 +74,15 @@ function ani(frames){
 module.exports={buildFrame};
 if(require.main===module)(async()=>{
  const targetRole=process.argv[2];
- if(targetRole&&!definitions.some(d=>d.name===targetRole)) throw Error('Unknown role');
+ if(targetRole&&!allFiles.some(d=>d.name===targetRole)) throw Error('Unknown role');
  let index=targetRole?JSON.parse(fs.readFileSync(path.join(out,'manifest.json'),'utf8')):[];
- for(const d of definitions){
+ for(const [number,d] of allFiles.entries()){
     if(targetRole && d.name!==targetRole)continue;
     const frames=[];
     for(let j=0;j<(d.animated?steps:1);j++) frames.push(await buildFrame(d,j,sprite(d,j/steps)));
     const file=d.base+(d.animated?'.ani':'.cur');
     fs.writeFileSync(path.join(curRoot,file),d.animated?ani(frames):frames[0]);
-    index[d.index-1]={file,role:d.name,label:d.label,frames:frames.length,hotspots:Object.fromEntries((d.animated?[64,56,48,40,32]:poses).map(n=>[n,hotspot(d,n)]))};
+    index[number]={file,role:d.name,variant:d.variant,label:d.label,frames:frames.length,hotspots:Object.fromEntries((d.animated?[64,56,48,40,32]:poses).map(n=>[n,hotspot(d,n)]))};
  }
  fs.writeFileSync(path.join(out,'manifest.json'),JSON.stringify(index,null,2));
 })().catch(e=>{console.error(e);process.exitCode=1});

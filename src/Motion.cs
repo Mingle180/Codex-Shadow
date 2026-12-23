@@ -47,13 +47,6 @@ namespace CodexTilt {
             using(var k=Registry.CurrentUser.OpenSubKey(@"Control Panel\Cursors"))
                 return k==null ? null : k.GetValue("Arrow") as string;
         }
-        public static bool ExpectedFile(string path) {
-            if(string.IsNullOrEmpty(path) || !File.Exists(path))return false;
-            using(var hash=System.Security.Cryptography.SHA256.Create())
-            using(var f=File.OpenRead(path))
-                return BitConverter.ToString(hash.ComputeHash(f)).Replace("-","")==
-                       "0427B9CD08AA092C865E97731D08B3111DC01AF0747F81C0761902700E4568ED";
-        }
     }
 
     // The cache is immutable. Only a private copy is consumed by SetSystemCursor.
@@ -64,9 +57,11 @@ namespace CodexTilt {
         internal int Last;
         internal int Changes;
         internal IntPtr At(int angle){return handles[angle+Max];}
-        public Frames(int size) {
+        public Frames(int size, ArrowSize style) {
             Size=size;
-            using(var stream=Assembly.GetExecutingAssembly().GetManifestResourceStream("tilt.frames"))
+            if(style==ArrowSize.Unknown)throw new ArgumentOutOfRangeException("style");
+            string resource=style==ArrowSize.Small ? "tilt.small" : "tilt.frames";
+            using(var stream=Assembly.GetExecutingAssembly().GetManifestResourceStream(resource))
             using(var rd=new BinaryReader(stream)){
                 if(rd.ReadInt32()!=0x544c4954 || rd.ReadInt32()!=Max)throw new InvalidDataException();
                 int count=rd.ReadInt32(),best=int.MaxValue,blockSize=0,packedSize=0;

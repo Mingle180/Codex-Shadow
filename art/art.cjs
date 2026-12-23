@@ -22,6 +22,13 @@ const definitions=[
 ].map(([name,label,x,y],i)=>({name,label,x,y,index:i+1,base:String(i+1).padStart(2,'0')+'-'+name,animated:(i===2||i===3),openCenter:name==='Hand'}));
 const poses=[128,112,96,80,72,64,56,48,40,32];
 const tipAt={128:[36,35],112:[31,31],96:[27,26],80:[22,22],72:[20,20],64:[18,17],56:[16,15],48:[13,13],40:[11,11],32:[9,9]};
+// Keep the original 1.1 arrow and pixel alignment intact. Only the normal
+// pointer has two optical sizes. Other roles still use the original glyph.
+const smallArrow={...definitions[0],base:'01-Arrow-Small',variant:'Small',scale:1};
+const largeScale=1.25, tip=16+(smallArrow.x-16)*largeScale;
+definitions[0]={...definitions[0],base:'01-Arrow-Large',variant:'Large',scale:largeScale,x:tip,y:tip};
+const arrows=[definitions[0],smallArrow];
+const allFiles=[...definitions,smallArrow];
 // A single ring keeps the link target visible at the smallest Windows size.
 function drawB2(ctx){
  const scale=.915, weight=1.328125*scale+.17, width=2*weight;
@@ -37,7 +44,13 @@ function clearCenter(ctx){
  ctx.beginPath();ctx.arc(16,16,1.6,0,Math.PI*2);
  ctx.fillStyle='#000';ctx.fill();ctx.restore();
 }
-const hotspot=(def,n)=> (def.x===8.85 && tipAt[n])||[Math.round(def.x*n/32),Math.round(def.y*n/32)];
+function hotspot(def,n){
+ if(def.variant==='Large'){
+   const apex=Math.round(def.x*n/32);
+   return [apex,apex];
+ }
+ return (def.x===8.85 && tipAt[n])||[Math.round(def.x*n/32),Math.round(def.y*n/32)];
+}
 // Shared 32-DIP arrow outline, supersampled for fractional display scales.
 const normal='M9.36 11.32 C8.86 9.97 10.12 8.83 11.51 9.32 L21.72 12.97 C23.18 13.49 23.1 15.31 21.62 15.71 L17.98 16.68 Q16.89 16.98 16.61 18.08 L15.65 21.67 C15.25 23.18 13.41 23.22 12.9 21.76 Z';
 const S=12, U=32, W=S*U;
@@ -155,9 +168,21 @@ function paint(ctx,key,p){
   break;
  }
 }
+function paintArrow(ctx,def,angle=0) {
+ ctx.save();
+ ctx.translate(def.x,def.y);
+ ctx.rotate(angle*Math.PI/180);
+ ctx.translate(-def.x,-def.y);
+ if(def.scale!==1){
+   ctx.translate(16,16);ctx.scale(def.scale,def.scale);ctx.translate(-16,-16);
+ }
+ ink(ctx,normal,1.34);
+ ctx.restore();
+}
 function sprite(def,phase=0) {
  const [dst,d]=surface(),[glyph,c]=surface();
- if(def.x===8.85){
+ if(def.name==='Arrow')paintArrow(c,def);
+ else if(def.x===8.85){
    ink(c,normal,1.34);
    if(def.name==='AppStarting'){
     c.save();c.globalCompositeOperation='destination-out';
@@ -174,4 +199,4 @@ function sprite(def,phase=0) {
  if(def.name==='Hand')clearCenter(d);
  return dst.toBuffer('image/png');
 }
-module.exports={out,definitions,poses,hotspot,sprite,normal,surface,ink,line,shape,strokes,circle,black,white,S};
+module.exports={out,definitions,poses,arrows,allFiles,hotspot,paintArrow,sprite,normal,surface,ink,line,shape,strokes,circle,black,white,S};

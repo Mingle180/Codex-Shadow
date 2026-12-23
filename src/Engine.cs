@@ -6,7 +6,10 @@ namespace CodexTilt {
     internal sealed class Engine : IDisposable {
         readonly Thread worker;
         readonly Action signal;
-        readonly string path;
+        string path;
+        int requested;
+        public volatile ArrowSize Selected;
+        public volatile string SelectionError;
         public volatile bool Paused, Review;
         public volatile bool ClickTilt=true;
         public volatile int Limit=20;
@@ -17,11 +20,15 @@ namespace CodexTilt {
 
         public Engine(string arrow,Action notification){
             path=arrow;signal=notification;
+            Selected=Arrows.Identify(path);
             worker=new Thread(Run);
             worker.Name="Codex Shadow tilt";
             worker.IsBackground=true;
         }
         public void Start(){worker.Start();}
+        public void SelectSize(ArrowSize size){
+            Interlocked.Exchange(ref requested,(int)size);
+        }
         public void Dispose(){
             stopping=true;
             if(worker.IsAlive)worker.Join(1000);
@@ -33,7 +40,11 @@ namespace CodexTilt {
             try{
                 while(!stopping){
                     int size=Native.GetSystemMetrics(13);
-                    using(var bank=new Frames(size)){
+                    path=Native.ConfiguredArrow();
+                    var choice=Arrows.Identify(path);
+                    if(choice==ArrowSize.Unknown)break;
+                    using(var bank=new Frames(size,choice)){
+                        Selected=choice;
                         if(!Track(bank))break;
                     }
                 }
@@ -56,12 +67,25 @@ namespace CodexTilt {
                 try{
                     while(!stopping){
                         double now=Stopwatch.GetTimestamp()*Native.Tick;
+                        // This is the only thread that changes the cursor. Process
+                        // a menu request between frames, including while paused.
+                        ArrowSize request=(ArrowSize)Interlocked.Exchange(ref requested,0);
+                        if(request!=ArrowSize.Unknown && (request!=Selected || !SameArrow())){
+                            try {
+                                Arrows.Select(request);
+                                owned=false;
+                                return true;
+                            }catch(Exception ex){
+                                SelectionError=ex.Message;
+                                signal();
+                            }
+                        }
                         if(Review || now>=nextCheck){
                             bool changed=Review;
                             Review=false;
                             nextCheck=now+2;
-                            if(!SameArrow() || (changed && !Native.ExpectedFile(path))){
-                                owned=false;return false;
+                            if(!SameArrow() || (changed && Arrows.Identify(path)!=Selected)){
+                                owned=false;return true;
                             }
                             if(Native.GetSystemMetrics(13)!=bank.Size){
                                 owned=false;return true;

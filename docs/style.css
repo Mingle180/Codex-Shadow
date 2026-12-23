@@ -40,6 +40,9 @@ h1{font-size:clamp(82px,9.25vw,126px);line-height:.91;letter-spacing:-.054em;fon
 .intro p{max-width:440px;font-size:clamp(17px,1.4vw,20px);letter-spacing:-.32px;text-wrap:pretty}
 html:lang(zh-CN) .intro p{max-width:446px;line-height:1.78;letter-spacing:.03em}
 .downloads{gap:26px;margin-top:35px;flex-wrap:wrap}
+.signature{max-width:415px;margin-top:15px;font-size:13px;color:var(--muted);line-height:1.55;text-wrap:pretty}
+.signature a{white-space:nowrap;text-decoration:underline;text-underline-offset:3px;color:var(--ink)}
+.signature a:hover{color:#a9370b}
 .primary{width:fit-content;background:var(--ink);color:white;border-radius:11px;gap:12px;font-weight:570;font-size:16px;letter-spacing:-.25px;padding:17px 21px;transition:transform .18s,background .18s}
 .primary svg:first-child{width:18px}
 .primary svg:last-child{margin-left:9px;width:19px}
@@ -49,16 +52,18 @@ html:lang(zh-CN) .intro p{max-width:446px;line-height:1.78;letter-spacing:.03em}
 .stage{position:relative;isolation:isolate;height:100%;min-height:clamp(455px,40vw,546px);background:var(--orange);overflow:hidden;border-radius:var(--corner);color:#191811;user-select:none;display:flex;flex-direction:column;justify-content:space-between}
 .stage::before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(#74321860 .96px,transparent 1px);background-size:15px 15px;mask-image:radial-gradient(ellipse closest-side,#0000 55%,#000 100%);opacity:.77}
 .stage-top,.controls{justify-content:space-between;position:relative}
-.stage-top{padding:26px 28px 0;font:500 13px var(--mono);letter-spacing:1.3px;pointer-events:none}
-.readout{font-size:18px;line-height:1;letter-spacing:-.6px;font-variant-numeric:tabular-nums}
-.pad{position:absolute;inset:2px 2px 76px;display:grid;place-items:center;touch-action:pan-y;cursor:url('art/native/Arrow.png') 13 13,pointer;outline-offset:-5px!important;border-radius:var(--corner)}
+.stage-top{padding:22px 24px 0;pointer-events:none;z-index:1}
+.sizes{pointer-events:auto}
+.readout{font:18px/1 var(--mono);letter-spacing:-.6px;font-variant-numeric:tabular-nums}
+.pad{position:absolute;inset:2px 2px 76px;display:grid;place-items:center;touch-action:pan-y;outline-offset:-5px!important;border-radius:var(--corner)}
 .pad svg{pointer-events:none;grid-column:1;grid-row:1;max-width:93%;height:91%;position:absolute;top:9%;overflow:visible}
-.pad .cursor{height:90%;filter:drop-shadow(1px 10px 9px #72210045);will-change:transform}
+.pad .cursor{height:90%;filter:drop-shadow(1px 10px 9px #72210045);will-change:transform;transition:scale .18s}
+.pad .compact{scale:.8}
 .controls{margin-top:auto;padding:0 24px 22px;gap:12px}
 .demohint{gap:12px;font-size:14px;font-weight:550;letter-spacing:-.22px}
 .play{border-radius:50%;width:38px;height:38px;border:1px solid #1c140f73;display:grid;place-items:center;transition:background .18s}
 .play svg{width:17px}
-.play:hover,.presets button:hover{background:#ffffff40}
+.play:hover,.presets button:hover,.sizes button:hover{background:#ffffff40}
 .play svg:nth-child(2),.play.playing svg:first-child{display:none}
 .play.playing svg:nth-child(2){display:block}
 .switch{border:1px solid #23171265;border-radius:999px;padding:3px;gap:2px}
@@ -77,8 +82,9 @@ html:lang(zh-CN) h2{letter-spacing:-.035em;font-size:clamp(32px,3.3vw,44px)}
 .grid{--tray:#f1f0eb;--edge:#dddcd5;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:var(--edge);border-radius:var(--corner);overflow:hidden;border:1px solid var(--edge)}
 .grid.dark{--tray:#252524;--edge:#42423e;color:var(--paper)}
 .grid a{display:flex;position:relative;flex-direction:column;justify-content:center;align-items:center;aspect-ratio:1.1;gap:5px;font-size:14px;letter-spacing:-.12px;font-weight:510}
-.item{background:var(--tray);transition:background .2s;cursor:var(--small) var(--fallback),pointer}
-@supports (cursor:image-set(url('art/native/Arrow.png') 1.5x) 9 9,auto){.item{cursor:image-set(var(--small) 1.5x) var(--point),pointer}}
+.item{background:var(--tray);transition:background .2s}
+.pad,.item{cursor:var(--small) var(--fallback),pointer}
+@supports (cursor:image-set(url('art/native/Arrow.png') 1.5x) 9 9,auto){.pad,.item{cursor:image-set(var(--small) 1.5x) var(--point),pointer}}
 .item>svg{position:absolute;top:13px;right:13px;width:15px;opacity:0;transition:opacity .2s}
 .item:hover,.item:focus-visible{background:#fff}
 .dark .item:hover,.dark .item:focus-visible{background:#151514}
@@ -151,10 +157,15 @@ footer nav{gap:24px}
   footer .wrap{align-items:flex-start;flex-direction:column;gap:25px}footer nav{gap:22px}footer .wrap{padding:32px 0}
 }
 @media(max-width:530px){
+  .variant{display:none}
+  .pad{top:36px}.pad svg{top:7%}
   .demohint{gap:5px;font-size:12px}.demohint span{display:inline}
   .mode button{font-size:0;width:32px;padding:0;gap:0}.mode svg{width:16px}
   .grid a{font-size:12px;aspect-ratio:.9}.all svg{width:29px;height:29px}
   .item>svg{width:12px;top:7px;right:7px}
+}
+@media(min-width:701px) and (max-width:960px){
+  .pad{top:29px}
 }
 @media(max-width:390px){
   .wrap{width:90%}.downloads{gap:14px}.downloads .primary{padding:14px 11px;font-size:14px}.bare{font-size:13px;gap:4px}
@@ -163,6 +174,7 @@ footer nav{gap:24px}
 }
 @media(max-width:365px){
   .demohint span{display:none}
+  .stage-top{padding:12px 14px 0}
 }
 @media(prefers-reduced-motion:reduce){
   :root{scroll-behavior:auto}*,*::before,*::after{transition:none!important}

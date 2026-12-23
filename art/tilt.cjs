@@ -1,23 +1,22 @@
 // Compile the cursor artwork into the data table consumed by Motion.cs.
 const fs=require('node:fs'),path=require('node:path'),z=require('node:zlib'),assert=require('node:assert/strict');
 const root=__dirname;
-const {surface,ink,normal,S,out,definitions,poses,hotspot}=require(path.join(root,'art.cjs'));
+const {surface,ink,normal,S,out,arrows,poses,hotspot,paintArrow}=require(path.join(root,'art.cjs'));
 const {buildFrame}=require(path.join(root,'compile.cjs'));
-const arrow=definitions[0],limit=26;
-function render(angle) {
+const limit=26;
+function render(arrow,angle) {
  const [dst,d]=surface(), [glyph,c]=surface();
- c.translate(arrow.x,arrow.y);c.rotate(angle*Math.PI/180);c.translate(-arrow.x,-arrow.y);
- ink(c,normal,1.34);
+ paintArrow(c,arrow,angle);
  d.resetTransform();d.shadowColor='rgba(0,0,0,.36)';d.shadowBlur=1.85*S;
  d.shadowOffsetY=1.02*S;d.shadowOffsetX=.26*S;d.drawImage(glyph,0,0);
  return dst.toBuffer('image/png');
 }
 function u32(n){const b=Buffer.alloc(4);b.writeUInt32LE(n);return b}
-(async()=>{
- const parts=poses.map(()=>[]),orig=fs.readFileSync(path.join(out,'Windows','01-Arrow.cur'));
+async function generate(arrow){
+ const parts=poses.map(()=>[]),orig=fs.readFileSync(path.join(out,'Windows',arrow.base+'.cur'));
  let minAlpha=255;
  for(let angle=-limit;angle<=limit;angle++){
-  const frame=await buildFrame(arrow,1,render(angle));
+  const frame=await buildFrame(arrow,1,render(arrow,angle));
   if(!angle) assert(frame.equals(orig),'Neutral does not match installed cursor');
   for(const [i,n] of poses.entries()){
    const p=6+i*16, off=frame.readUInt32LE(p+12), len=frame.readUInt32LE(p+8);
@@ -25,7 +24,7 @@ function u32(n){const b=Buffer.alloc(4);b.writeUInt32LE(n);return b}
    assert.deepEqual([x,y],hotspot(arrow,n));
    const a=frame[off+40+((n-y-1)*n+x)*4+3];
    minAlpha=Math.min(a,minAlpha);
-   assert(a>=60,'Transparent tip at '+n+'px, '+angle+': '+a);
+   assert(a>=200,'Faint tip at '+n+'px, '+angle+': '+a);
    parts[i].push(frame.subarray(p+4,p+8),frame.subarray(off,off+len));
   }
  }
@@ -35,7 +34,12 @@ function u32(n){const b=Buffer.alloc(4);b.writeUInt32LE(n);return b}
   assert.equal(bytes.length%(limit*2+1),0);
   table.push(u32(n),u32(bytes.length/(limit*2+1)),u32(compressed.length),compressed);
  }
- fs.writeFileSync(path.join(out,'frames.bin'),Buffer.concat(table));
+ const file=arrow.variant==='Large'?'frames.bin':'frames-small.bin';
+ fs.writeFileSync(path.join(out,file),Buffer.concat(table));
+ console.log(arrow.variant,'validated',poses.length*(2*limit+1),'frames, min tip alpha',minAlpha,'zero angle identical, compressed bytes',fs.statSync(path.join(out,file)).size);
+}
+(async()=>{
+ for(const arrow of arrows)await generate(arrow);
  // A tray icon derived from the same path. Enlarge the artwork inside its icon cell.
  const [icon,c]=surface();c.translate(16,16);c.scale(1.66,1.66);c.rotate(Math.PI/15);
  c.translate(-16,-16);ink(c,normal,1.34);
@@ -51,5 +55,4 @@ function u32(n){const b=Buffer.alloc(4);b.writeUInt32LE(n);return b}
   blocks.push(png);off+=png.length;
  }
  fs.writeFileSync(path.join(out,'tray.ico'),Buffer.concat(blocks));
- console.log('validated',poses.length*(2*limit+1),'frames, min tip alpha',minAlpha,'zero angle identical, compressed bytes',fs.statSync(path.join(out,'frames.bin')).size);
 })().catch(e=>{console.error(e);process.exitCode=1});
